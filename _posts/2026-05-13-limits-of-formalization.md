@@ -3,10 +3,9 @@ layout: post
 title: "The Limits of Formalization for AI Safety"
 subtitle: "or: my understanding on ((the limits of) formalizations for) AI (Safety)"
 permalink: /blog/limits-of-formalization
-tags: [formal-methods, ai-safety, alignment, interpretability, formal-verification]
-description: "Physics is going into Lean. What formal systems can and cannot reach, and what that means for honest AI."
-epistemic_status: Exploratory synthesis
-epistemic_note: Established results in logic are separated from philosophical interpretations and alignment conjectures. Sections labeled inference-ahead are speculative.
+tags: [formal-methods, ai-safety, thoughts]
+description: "What formal systems can and cannot reach, and what that means for transparent AI."
+epistemic_status: Exploratory ideas
 ---
 
 <!--
@@ -19,119 +18,116 @@ night adds the precise results under each beat; spectrum adds the leaps beyond t
 Rule for color: it may only contain a step of inference past what dark established, never just "more detail."
 -->
 
-Physics is going into Lean. Whole tracts of mathematics are mechanized and machine-checked. Stand close enough and it looks like the old dream is finally arriving: reality captured in symbols, every claim decidable by a machine. So it is worth asking plainly: what can be formalized, and what can't?
-
-The working thesis of this post is narrower: **a formal checker does not by itself establish the correspondence between symbol and world.** Making one relation checkable leaves separate questions about whether the formal artifact captured the intended target.
-
-I used my ml4good project to map this space, to understand what's possible and find senseful paths into the field. Gathering my thoughts here in hope it's useful to others (future me included, in case he strays into fuzzy ideals). Toggle up & enjoy the ride!
+[Mathematics](https://github.com/leanprover-community/mathlib4) is going into Lean. Same for [computer science](https://github.com/leanprover/cslib) and [physics](https://github.com/leanprover-community/physlib). It looks like the old dreams of capturing reality in symbols and having machine-decidable claims are arriving. I think now is a good time to explore what can be formalized, and what can't.
 
 <div class="in-night" markdown="1">
-
-Let me make “formalize” precise for this post. To formalize a claim is to render an artifact for a checker (Lean, a model checker, a type system) so that a specified relation can be checked by a fixed procedure. The verdict is relative to the encoded claim, assumptions, and checker; it is not correctness in every broader sense.
-
-</div>
-
-<div class="in-beyond" markdown="1">
-
-The constructions later in the post locate undecidability in model classes involving a lattice Hamiltonian and an inviscid fluid flow, not only in exotic edge cases. How far that lesson generalizes is part of the research program, not something those constructions settle by themselves.
+I also think that any now is a good now to explore the limits of formalization.  
 
 </div>
+
+
+I used my [ml4good](https://ml4good.org/) project time to map this space, to understand what's possible and find senseful paths into the field. Here are my gathered thoughts on the topic in hope they're useful to others (future me included, in case she strays into fuzzy ideals). Toggle up & enjoy the ride!
+
+Formalization can be seen as the construction in a system of symbols and rules of a claim. 
+
+Verification sets correctness relative to a specification by following a rigorous proccedure to check if a judgement holds of that representation.
 
 ---
 
-## 1 · The dream of a perfect language
+## Dreaming of a perfect language
 
-Reality is out there. Not all of it is in reach of our instruments, but it is there, behind the shadows, as Plato had it. The whole project of reason is a bet that we can get at it with thought: that if we sharpen our language enough, its structure lines up with the structure of the world.
+Reality is out there, behind the shadows, as Plato had it. Not all of it is in reach of our instruments, but there nonetheless. The project of reason is a bet that if we sharpen our language enough, its structure lines up with the structure of the world.
 
-Leibniz wanted a *characteristica universalis*, a language so precise that disputes could be settled by calculation: *let us compute*. Frege built the first real piece of it, a logic that drains the ambiguity out of inference. The dream is clean: a notation in which everything true can be said, and saying it wrong becomes impossible.
+Leibniz wanted a "*characteristica universalis*", a precise language in which disputes could be settled by calculation: *let there be compute*. 
 
-It is a good dream. It also does not survive contact with its own ambitions, and the rest of this section is the story of how, told in the names of the people who proved each step.
+Frege built a piece of it through a logic that drains the ambiguity out of inference: a notation in which everything true can be said and saying it wrong cannot be done.
 
-<div class="in-night" markdown="1">
-
-Here is that same story as a chain of knowns, each one a name and a result:
+Following, is a story as a chain of knowns:
 
 **Reality exists.**[^plato]
-The real is there, behind the shadows on the wall, even if we can't measure all of it directly.
+We assume the real is there, even if we can't measure all of it directly.
 
-[^plato]: Plato, *The Republic*, Book VII. The allegory of the cave describes prisoners in a cave who mistake shadows on the wall for reality.
+[^plato]: Plato in the *The Republic*, uses the allegory of the cave to describe prisoners in a cave who mistake shadows on the wall for reality.
 
-**We can reach it with reason.**[^reason]
-Logic extracts the form of things. Aristotle set the form, Leibniz idealised a perfect language that captures everything, Frege built a tool that eliminates ambiguity through predicate logic.
+**We can reach it with reason.**
+Through logic we can extract the form of things. Aristotle set the base for the form, Leibniz idealised a perfect language that can capture everything and Frege built predicate logic to eliminate ambiguity.[^frege]
 
-[^reason]: Aristotle's *Organon* laid groundwork for logic. Leibniz dreamed of a *characteristica universalis*, a universal formal language. Frege's *Begriffsschrift* (1879) is considered the first work of modern logic.
+[^frege]: Frege's *Begriffsschrift* (1879) is considered the first work of modern logic.
 
-**A philosophical analogy from cardinality.**[^cantor]
+<!-- **On cardinality of infinites.**[^cantor]
 Cantor proved that infinite sets can have different cardinalities. Moving from that mathematical result to a claim that “reality is bigger than language” is an interpretation, not a consequence of Cantor's theorem.
 
-[^cantor]: Cantor's 1891 paper "Über eine elementare Frage der Mannigfaltigkeitslehre" proves that the set of real numbers is "larger" than the set of natural numbers.
+[^cantor]: Cantor's 1891 paper "Über eine elementare Frage der Mannigfaltigkeitslehre" proves that the set of real numbers is "larger" than the set of natural numbers. -->
 
 **Self-reference breaks the language.**[^russell]
 Russell found that the set of all sets that don't contain themselves breaks naive formalization. A solution is to stratify, as statements about things can live at a higher level than the things.
 
-[^russell]: Russell's paradox (1901), which he communicated to Frege, showed a flaw in naive set theory. The theory of types, introduced in Whitehead and Russell's *Principia Mathematica*, was one solution.
+[^russell]: Russell's paradox (1901), which he communicated to Frege, showed a flaw in set theory. The theory of types, introduced in Whitehead and Russell's *Principia Mathematica*, was one solution.
 
-**Some sufficiently strong formal systems are incomplete.**[^godel]
-Gödel showed that consistent, effectively axiomatized systems capable of representing the relevant arithmetic cannot prove every truth of their intended arithmetic interpretation. The hypotheses matter.
+**Some (sufficiently complex) formal systems are incomplete.**[^godel]
+Gödel showed that consistent, axiomatized systems capable of representing arithmetic cannot prove every truth of their intended arithmetic interpretation.
 
 [^godel]: Gödel's first incompleteness theorem, from his 1931 paper "Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I."
 
 **Arithmetic truth is not internally definable under Tarski's hypotheses.**[^tarski]
-A richer metalanguage can define truth for the object language in the standard hierarchy.
+A richer metalanguage can define truth for an language in the standard hierarchy.
 
-[^tarski]: Tarski's undefinability theorem (1936) shows that arithmetical truth cannot be defined within arithmetic itself.
+[^tarski]: Tarski's undefinability theorem (1936) shows that arithmetic truth cannot be defined within arithmetic itself.
 
 **The general halting problem is undecidable.**[^turing]
 Turing showed that no algorithm correctly decides halting for every program and input pair. This is a specific limit, not an identification of all limits of proof and computation.
 
 [^turing]: The Halting Problem, proven undecidable by Alan Turing in his 1936 paper "On Computable Numbers, with an Application to the Entscheidungsproblem."
 
-**Non-trivial extensional program properties are undecidable in general.**[^rice]
-Rice's theorem applies to semantic properties of the partial function computed by a program. It does not show that every ordinary-language notion of “meaning” is undecidable.
-
-[^rice]: Rice's theorem (1951) generalizes the undecidability of the Halting Problem to all non-trivial semantic properties of programs.
+**Non-trivial program properties are undecidable in general.**
+I read on Rice's theorem and for a bit I got stuck on it being a general property of language and of notions of meaning. I then took a step back and (re)found that it generalizes the undecidability of the Halting Problem to all non-trivial semantic properties of programs. On the point of language being a program I cannot yet decide my thoughts. 
 
 **A precise limit on internal reflection.**[^lob]
 Löb's theorem constrains formal systems that can express their own provability: if such a system proves “if P is provable, then P,” it proves P. Broader claims about self-trust require additional argument.
 
 [^lob]: In one standard form: for a suitable formal theory T and sentence P, if T proves `Prov_T(P) → P`, then T proves P.
 
-**Quine argues that translation can be underdetermined.**[^quine]
-On his account, evidence may support multiple incompatible translation manuals. This is a philosophical position, not a proved limit on every translation task.
+**Translation can be underdetermined.**[^quine]
+On Quine's account, evidence may support multiple incompatible translations. 
 
-[^quine]: The underdetermination of theory by evidence, a central theme in W.V.O. Quine's work, notably in "Two Dogmas of Empiricism" (1951) and *Word and Object* (1960).
+[^quine]: The underdetermination of theory by evidence, in in W.V.O. Quine's work, "Two Dogmas of Empiricism" (1951) and *Word and Object* (1960). Not a proved limit on every translation task.
 
 **Wittgenstein emphasizes meaning as use.**[^wittgenstein]
-This motivates attending to practice and context rather than treating a symbol as self-interpreting.
+Meaning as relative to context (& practice?) rather than a self-interpreting symbol.
 
-[^wittgenstein]: A central idea in Ludwig Wittgenstein's later philosophy, particularly in his *Philosophical Investigations* (1953).
+[^wittgenstein]: A central idea in Ludwig Wittgenstein's later philosophy, *Philosophical Investigations* (1953).
 
-**Kripke presents a skeptical rule-following problem.**[^kripke]
-The problem asks what could justify one future application of a rule rather than another; it should not be read as a settled empirical fact about cognition.
+<!-- **Kripke's rule-following problem.**[^kripke]
+What could justify one future application of a rule rather than another; it should not be read as a settled empirical fact about cognition.
 
-[^kripke]: Saul Kripke's skeptical paradox concerning rule-following, presented in *Wittgenstein on Rules and Private Language* (1982).
+[^kripke]: Saul Kripke's skeptical paradox concerning rule-following, presented in *Wittgenstein on Rules and Private Language* (1982). -->
 
-**These are not identical results. They rhyme.**[^lawvere]
-Lawvere provides a categorical framework encompassing several diagonal and fixed-point arguments, including connections to Cantor, Gödel, Tarski, and Turing. The results retain different hypotheses and conclusions. Quine, Wittgenstein, and Kripke form a separate philosophical cluster about interpretation and rule-following. Treating the two clusters as one warning is this essay's synthesis, not another theorem.
+**On the rhyme of quasi-identical results.**[^lawvere]
+Lawvere gives a categorical framework covering various diagonal and fixed-point arguments, including connections to Gödel, Tarski, and Turing. 
+Quine and Wittgenstein form a separate philosophical cluster about interpretation and rule-following and treating the two clusters in one is this essay's synthesis.
 
-[^lawvere]: F. William Lawvere's [fixed-point theorem (1969)](https://doi.org/10.1007/BFb0080769) provides a categorical framework for many diagonal arguments, including those of Cantor, Russell, and Gödel.
+[^lawvere]: F. William Lawvere's [fixed-point theorem (1969)](https://doi.org/10.1007/BFb0080769) provides a categorical framework for many diagonal arguments.
 
-**Chalmers distinguishes phenomenal experience from functional explanation.**[^chalmers]
+**Phenomenal experience vs functional explanation.**[^chalmers]
 Whether a formal description can capture “what it is like” is a contested philosophical question, left outside the argument here.
 
-[^chalmers]: The "hard problem of consciousness," famously formulated by David Chalmers, for example in his 1996 book *The Conscious Mind*.
+[^chalmers]: The "hard problem of consciousness," formulated by David Chalmers, among other places, in his 1996 book *The Conscious Mind*.
 
-</div>
 
 <div class="in-beyond" markdown="1">
 
-Read the chain again and notice two families. Cantor, Gödel, Tarski, Turing, Löb, and Lawvere involve related diagonal or fixed-point constructions under different hypotheses. Quine, Wittgenstein, and Kripke present philosophical problems about interpretation and rule-following. The proposed taxonomy suggests different responses: restricting formal expressivity can avoid some diagonal preconditions, while interpretive underdetermination calls for evidence about use and context. Whether this division is exhaustive remains open.
+If one reads the chain again, one can notice two families. Gödel, Tarski, Turing, Löb, and Lawvere involve related diagonal or fixed-point constructions under different hypotheses. 
 
+Quine and Wittgenstein present philosophical problems about interpretation and rule-following. 
+
+The proposed taxonomy suggests different responses: restricting formal expressivity can avoid some diagonal preconditions, while interpretive underdetermination needs for evidence about use and context. This is but one way to divide the space.
 </div>
 
 <div class="in-night" markdown="1">
 
-A third family belongs in this alignment discussion and is not either of the first two: Goodhart-style failures, proxy drift, and reward hacking. These are empirical or model-based claims about optimization, not diagonal theorems. Keep the three apart: diagonal results are proved under explicit hypotheses; underdetermination is a family of philosophical arguments; proxy drift is contingent and empirically testable. No specific alignment-relevant property is established here as unprovable for Gödelian reasons.
+A third family belongs in this alignment discussion: Goodhart-style failures, proxy drift, and reward hacking. These are empirical or model-based claims about optimization, not diagonal theorems. 
+
+Diagonal results are proved under explicit hypotheses; underdetermination is a family of philosophical arguments; proxy drift is (I think) empirically testable. No specific alignment-relevant property is established here as unprovable for Gödelian reasons.
 
 </div>
 
