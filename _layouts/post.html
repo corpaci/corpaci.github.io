@@ -17,6 +17,11 @@ layout: default
         {%- if content contains 'class="in-beyond' %} <span class="stratum-glyph" title="and one stratum further in spectrum">✺</span>{% endif %}
       </div>
     </header>
+    {% if page.authorship_note and page.authorship_note != empty %}
+    <aside class="authorship-note" id="authorship-note" aria-label="About the writing">
+      <p>{{ page.authorship_note | escape }}</p>
+    </aside>
+    {% endif %}
     {% if page.epistemic_status %}
     <div class="epistemic-note">
       <span class="epistemic-label">{{ page.epistemic_status }}</span>

@@ -6,6 +6,8 @@ tags: [good, meta, philosophy, ai-safety, alignment, interpretability]
 description: "The nature of doing good; how to live in a world where the Department of War exists; verifiable vs validatable vs good; the gap between formal rules and lived experience."
 epistemic_status: Personal essay
 epistemic_note: This is a normative reflection written in the first person, not an empirical or universal claim about moral cognition.
+authorship_note: "My thoughts were messy, and Claude shaped them into the writing here. A mostly human-written version is in progress."
+published: true
 ---
 
 

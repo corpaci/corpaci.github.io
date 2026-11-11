@@ -996,3 +996,57 @@ sup[id^="fnref:"] a {
 @media (prefers-reduced-motion: reduce) {
   .cx-odd, .cx-even { transition: none; }
 }
+
+/* Personal collections */
+.navbar { flex-wrap: wrap; gap: 1rem 1.5rem; }
+.nav-links { align-items: center; flex-wrap: wrap; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.home-sections section { padding: 0 0 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); }
+.home-sections h2 { margin-top: 0; }
+.home-sections h2 a { color: var(--text-primary); text-decoration: none; }
+.home-sections h2 a:hover { color: var(--accent); text-decoration: underline; }
+.home-sections h2 span { color: var(--accent); }
+.home-sections p { margin-bottom: 0.5rem; }
+.section-shortcuts, .section-nav { font-family: var(--font-sans); font-size: 0.85rem; }
+.section-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-bottom: 2.5rem; }
+.writing-section { margin: 2.5rem 0; }
+.publication { padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); }
+.publication h3 { margin-top: 1rem; }
+.publication-meta { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 0.5rem; }
+.publication-award { color: var(--accent-secondary); font-family: var(--font-sans); font-size: 0.85rem; margin: 0.5rem 0; }
+.collection-note { color: var(--text-secondary); border-top: 1px solid var(--border-color); padding-top: 1.5rem; margin-top: 2rem; font-style: italic; }
+.question-list li { margin-bottom: 0.75rem; }
+@media (max-width: 600px) {
+  .navbar { padding: 1rem; }
+  .nav-links { width: 100%; gap: 0.75rem 1rem; }
+  .theme-toggle { margin-left: auto; }
+}
+
+/* Entries managed in the browser editor */
+.collection-entry { padding: 0.5rem 0 1.5rem; border-bottom: 1px solid var(--border-color); overflow-wrap: anywhere; }
+.collection-entry h2 { margin-bottom: 0.5rem; }
+.collection-meta, .collection-entry figcaption { color: var(--text-secondary); font-family: var(--font-sans); font-size: 0.85rem; }
+.collection-entry figure { margin: 1.5rem 0; }
+.collection-entry figure img { display: block; margin: 0 0 0.5rem; max-height: 36rem; width: auto; }
+.collection-notes > :last-child { margin-bottom: 0; }
+
+/* Per-post authorship note, visible in every theme. */
+.authorship-note {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 2px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+.authorship-note p { margin: 0; }
+
+.authorship-link {
+  display: block;
+  width: fit-content;
+  margin-top: 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--text-secondary);
+}

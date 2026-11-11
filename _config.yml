@@ -2,6 +2,9 @@ excerpt_separator: "<!--more-->"
 
 markdown: kramdown
 
+# New browser-written posts get a stable URL; existing explicit permalinks win.
+permalink: /blog/:title
+
 name: Luiza Corpaci
 url: https://corpaci.com
 author:
@@ -9,8 +12,8 @@ author:
 
 # jekyll-seo-tag
 title: Luiza Corpaci
-tagline: "AI safety · formal methods · the geometry of understanding"
-description: "I study and build certificate-backed methods for detecting semantic drift in AI-generated specifications, proofs, and other artifacts."
+tagline: "Writings, readings, art & things"
+description: "A place for my thoughts, published research, readings, and things I like."
 og_image: /apple-touch-icon.png
 social:
   name: Luiza Corpaci

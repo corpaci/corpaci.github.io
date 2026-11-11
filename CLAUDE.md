@@ -18,15 +18,20 @@ Jekyll 4.3 research portfolio + blog hosted on GitHub Pages, custom domain `corp
 
 ### Site Structure
 
-- **Home** (`/index.html`): intro (hand-written slot marked with HTML comments — Luiza writes this text herself), an "Open questions" list linking into the research threads, then the full post archive grouped by month (there is no separate `/blog/` page — this is it; posts live at `/blog/<slug>` permalinks)
-- **Research** (`/research.md`): Hub — active research threads + publications; most threads link out to standalone pages in `research/`
-- **About** (`/about.md`): Narrative bio, current work, and a contact section (`#contact`)
-- **Limits** (`/limits.html` → `/limits/`): Interactive walkthrough (Liar → Tarski → Gödel → alignment → grumeter), companion to the limits-of-formalization post
-- **Map** (`/map.html` → `/map/`): D3 force graph of the 24 self-reference instances in `_data/self_reference.json` (data inlined via Liquid `jsonify`; distances from `js/sr-distance.js`, rendering in `js/sr-graph.js`, d3 from CDN)
-- **Projects** (`projects/`): `sair-embedding-geometry`, `bias-measurement`, `ictss-playground`
-- Navbar: Research, About, theme toggle
+- **Home** (`index.html`): introduction and links to Writings, Readings, and Art & things. Wording lives in `_data/home.yml` and is editable in Pages CMS.
+- **Writings** (`writings.html` → `/writings/`): published research from `_data/publications.yml`, followed by the visible post archive grouped by month. Posts keep `/blog/<slug>` permalinks.
+- **Readings** (`readings.md` → `/readings/`): entries from `_data/readings.yml`.
+- **Art & things** (`art.md` → `/art/`): entries from `_data/art.yml`.
+- **About** (`about.md`): existing bio and contact links.
+- **Edit** (`edit.md` → `/edit/`): entry point to Pages CMS. Configuration is `.pages.yml`; saves go to GitHub after the owner connects the app.
+- Existing research pages, project pages, `/limits/`, and `/map/` remain at their existing URLs. There is no `/research/` hub.
+- Navbar: Writings, Readings, Art & things, About, theme toggle.
 
-`/blog.md`, `/connect.md`, and `/blog/tags.html` do not exist in this repo despite earlier versions of this doc claiming they did — don't assume they're there.
+### Editorial ownership
+
+Use Luiza's words for personal statements. Leave reading/art selections and future writing to Luiza; do not invent preferences, questions, plans, or first-person claims to fill gaps. The five existing posts have explicit `authorship_note` values requested by Luiza, shown on posts and in feeds and `llms.txt`. Do not apply those notes automatically to new writing. Older research/project pages have not had their authorship established by this request.
+
+New CMS entries start unpublished. Existing posts have explicit `published: true` so their visibility is preserved when edited. A draft in this public repository is not private. Keep the CMS merge setting enabled to preserve front matter outside the schema.
 
 ### Post Front Matter
 
@@ -42,7 +47,7 @@ description: "Short description for SEO/feeds"
 
 - Three layouts: `default` (base), `page` (pages with auto header/subtitle), `post` (blog posts with TOC/sidenotes)
 - Tags are metadata only: they are not rendered anywhere on the site; they feed Atom `<category>` elements in `feed.xml`
-- `<!--more-->` sets `post.excerpt`, used only as the feed summary fallback when `description` is missing; the homepage lists titles only, no excerpts
+- `<!--more-->` sets `post.excerpt`, used only as the feed summary fallback when `description` is missing; the writings page lists titles and attribution links, no excerpts
 - Use `published: false` in front matter for drafts
 - Use `hidden: true` to publish a post accessible via direct link but hidden from listings and the feed
 
@@ -71,7 +76,7 @@ The theme toggle cycles `data-theme` through `day` → `night` → `spectrum` (l
 
 Avoid `day-only`/`night-only` (without a base plain-text layer) for body content — a page with only those two classes and no plain text renders a blank body in spectrum mode.
 
-**Discoverability (deliberately subtle):** any page whose rendered content contains a strata/swap class makes the navbar theme toggle "breathe" (slow opacity pulse via `.theme-toggle-breathe`; suppressed in spectrum and under `prefers-reduced-motion`). Posts additionally get dim ◑ / ✺ `.stratum-glyph` markers next to the date and in the homepage listing when they contain `in-night` / `in-beyond` strata. Both are Liquid `contains` checks in the layouts — no front matter needed.
+**Discoverability (deliberately subtle):** any page whose rendered content contains a strata/swap class makes the navbar theme toggle "breathe" (slow opacity pulse via `.theme-toggle-breathe`; suppressed in spectrum and under `prefers-reduced-motion`). Posts additionally get dim ◑ / ✺ `.stratum-glyph` markers next to the date and in the writings listing when they contain `in-night` / `in-beyond` strata. Both are Liquid `contains` checks in the layouts — no front matter needed.
 
 **Feed:** `feed.xml` ships the **night view** of each post — base prose plus `in-night` blocks, with spectrum-only `<div class="in-beyond">` blocks stripped by a string-level Liquid filter. Consequence: in-beyond blocks in posts must not contain nested `<div>`s, or the filter will cut at the wrong closing tag.
 

@@ -1,37 +1,36 @@
 ---
 ---
-# Luiza Corpaci
+# {{ site.name }}
 
-I study and build certificate-backed methods for detecting semantic drift in AI-generated specifications, proofs, and other artifacts. I currently mentor research at MARS V and SPS Apart, participate in CAISH’s Hardware Assurance Program, and am completing an MSc in Data Science at TU Wien.
+{{ site.description }}
 
-## Start here
-- /blog/limits-of-formalization: what formal systems can and cannot reach, and what that means for honest AI
-- /limits/: interactive walkthrough of the self-reference limits (Liar, Tarski, Gödel, alignment)
-- /map/: interactive map of 24 self-reference instances, from quines to Gödel to ELK
+{{ site.data.home.intro }}
 
-## Research threads
+## Sections
+- /writings/: {{ site.data.home.writings_intro }}
+- /readings/: {{ site.data.home.readings_intro }}
+- /art/: {{ site.data.home.art_intro }}
+- /about/: background and contact links
+
+## Published research
+{% for publication in site.data.publications %}- {{ publication.title }} — {{ publication.authors }}. {{ publication.venue }}, {{ publication.year }}. {{ publication.url }}
+{% endfor %}
+## Open thoughts and questions
+{% assign visible_posts = site.posts | where_exp: "post", "post.hidden != true" %}{% for post in visible_posts %}- {{ post.url }}: {{ post.title }}{% if post.authorship_note and post.authorship_note != empty %}
+  Authorship note: {{ post.authorship_note }}{% endif %}
+{% endfor %}
+## Related pages
 - /formalization-limits/
 - /interpretability-grounding/
 - /ai-safety/
 - /collective-intelligence/
-
-## Core topics
-- Semantic faithfulness across representations: Equational Theories Project as external ground truth, probe transfer gaps across textual renderings
-- Limits to formalization: syntax-semantics interface, incompleteness, what formalisms cannot reach
-- Interpretability and grounding: what measurement reveals and conceals about neural networks (Grounding Relative Understanding)
-- Social bias measurement: geometric approaches, midpoint geometry, SONAR embeddings
-- AI safety: feature invariance, reliable interpretability, formal tools for deployment guarantees
-
-## Projects
 - /projects/sair-embedding-geometry/
 - /projects/bias-measurement/
 - /projects/ictss-playground/
+- /limits/
+- /map/
 - /collatz-chattie/
 
-## Writing
-{% assign visible_posts = site.posts | where_exp: "post", "post.hidden != true" %}{% for post in visible_posts %}- {{ post.url }}: {{ post.title }}
+## Profiles
+{% for link in site.social.links %}- {{ link }}
 {% endfor %}
-## Academic profiles
-- https://scholar.google.com/citations?user=OhRQsPAAAAAJ
-- https://orcid.org/0009-0004-4432-6843
-- https://github.com/corpaci

@@ -1,46 +1,24 @@
 ---
 layout: default
-description: "Luiza Corpaci builds certificate backed methods for detecting semantic drift in AI generated specifications, proofs, and other artifacts. Formal methods, semantic faithfulness, and AI safety."
+description: "A place for my thoughts, research, readings, and things I like."
 ---
 <div class="home-identity">
-  <!-- <h1>Luiza Corpaci</h1> -->
-  <p>Exploring. My current focus is on semantic equivalence and drift accross different representations. </p>
+  <h1>{{ site.data.home.title | escape }}</h1>
+  <p>{{ site.data.home.intro | escape }}</p>
 </div>
 
-<!-- <div class="home-questions">
-  <h2>Open questions</h2>
-  <ul>
-    <li>Can a verifier's scope be fixed at build time, so that "out of scope" is a checked guarantee rather than a guess? <a class="oq-link" href="/formalization-limits/">limits to formalization →</a></li>
-    <li>Do a model's internal features hold still exactly where the training rules run out, the place interpretability is needed most? <a class="oq-link" href="/interpretability-grounding/">interpretability &amp; grounding →</a></li>
-    <li>Can bias be measured from the symmetry of a model's own geometry, without anyone first defining "fair"? <a class="oq-link" href="/projects/bias-measurement/">bias measurement →</a></li>
-  </ul>
-</div> -->
-
-<!-- <div class="home-playgrounds">
-  <h2>Playgrounds</h2>
-  <p><a href="/collatz-chattie/">Collatz Chattie</a> <span aria-hidden="true">·</span> <a href="/projects/ictss-playground/">Spectral matrix complexity</a></p>
-</div> -->
-
-{% assign visible_posts = site.posts | where_exp: "post", "post.hidden != true" %}
-{% assign posts_by_month = visible_posts | group_by_exp: "post", "post.date | date: '%B %Y'" %}
-
-<div class="posts" id="writing">
-  <h2>Writing</h2>
-  {% for month_group in posts_by_month %}
-  <h2 class="timeline-month">{{ month_group.name }}</h2>
-  {% for post in month_group.items %}
-  <article class="post-card mb-3">
-    <time class="entry_date">{{ post.date | date: "%B %d, %Y" }}</time>
-    <h2 class="post-title">
-      <a href="{{ post.url }}" class="entry_title">{{ post.title }}</a>
-      {%- if post.content contains 'class="in-night' %} <span class="stratum-glyph" title="deepens in night">◑</span>{% endif %}
-      {%- if post.content contains 'class="in-beyond' %} <span class="stratum-glyph" title="and further in spectrum">✺</span>{% endif %}
-    </h2>
-  </article>
-  {% endfor %}
-  {% endfor %}
-
-  {% if visible_posts.size == 0 %}
-  <p class="text-muted">No posts yet. Check back soon!</p>
-  {% endif %}
+<div class="home-sections">
+  <section id="writing">
+    <h2><a href="{{ '/writings/' | relative_url }}">Writings <span aria-hidden="true">→</span></a></h2>
+    <p>{{ site.data.home.writings_intro | escape }}</p>
+    <p class="section-shortcuts"><a href="{{ '/writings/#published-research' | relative_url }}">Published research</a> <span aria-hidden="true">·</span> <a href="{{ '/writings/#open-thoughts' | relative_url }}">Open thoughts &amp; questions</a></p>
+  </section>
+  <section>
+    <h2><a href="{{ '/readings/' | relative_url }}">Readings <span aria-hidden="true">→</span></a></h2>
+    <p>{{ site.data.home.readings_intro | escape }}</p>
+  </section>
+  <section>
+    <h2><a href="{{ '/art/' | relative_url }}">Art &amp; things <span aria-hidden="true">→</span></a></h2>
+    <p>{{ site.data.home.art_intro | escape }}</p>
+  </section>
 </div>

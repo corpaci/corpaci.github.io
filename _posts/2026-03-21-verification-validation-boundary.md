@@ -6,6 +6,8 @@ tags: [formal-methods, ai-safety, interpretability]
 description: "Why checking an implementation against a specification leaves a separate correspondence question."
 epistemic_status: Conceptual analogy
 epistemic_note: The verification/validation distinction is standard engineering practice. The connection to Tarski is an analogy, not a theorem about every validation task.
+authorship_note: "My thoughts were messy, and Claude shaped them into the writing here. A mostly human-written version is in progress."
+published: true
 ---
 
 There's a distinction engineers are trained to make: verification asks "did we build it right?" and validation asks "did we build the right thing?"

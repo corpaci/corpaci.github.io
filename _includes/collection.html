@@ -1,0 +1,21 @@
+{% assign entries = include.items | where_exp: "entry", "entry.published != false" %}
+<div class="collection-entries">
+  {% for entry in entries %}
+  <article class="collection-entry">
+    <h2>{% if entry.url and entry.url != empty %}<a href="{{ entry.url | escape }}">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h2>
+    {% assign creator = entry.author | default: entry.creator %}
+    {% if creator or entry.kind %}
+    <p class="collection-meta">{{ creator | escape }}{% if creator and entry.kind %} · {% endif %}{{ entry.kind | escape }}</p>
+    {% endif %}
+    {% if entry.image and entry.image != empty %}
+    <figure>
+      <img src="{{ entry.image | relative_url | escape }}" alt="{{ entry.image_alt | default: entry.title | escape }}" loading="lazy">
+      {% if entry.credit and entry.credit != empty %}<figcaption>{{ entry.credit | escape }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+    {% if entry.notes and entry.notes != empty %}<div class="collection-notes">{{ entry.notes | markdownify }}</div>{% endif %}
+  </article>
+  {% else %}
+  <p class="collection-note">No entries yet.</p>
+  {% endfor %}
+</div>

@@ -1,0 +1,246 @@
+# Browser editor: https://app.pagescms.org
+# Preserve unconfigured front matter, including existing permalinks.
+media:
+  input: assets/uploads
+  output: /assets/uploads
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  - gif
+  rename: safe
+settings:
+  content:
+    merge: true
+content:
+- name: readings
+  label: Readings
+  type: file
+  path: _data/readings.yml
+  format: yaml
+  list: true
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: author
+    label: Author
+    type: string
+  - name: url
+    label: Link
+    type: string
+    required: false
+    pattern:
+      regex: ^https?://[^\s]+$
+      message: Use a full link starting with https:// or http://.
+  - name: kind
+    label: Kind (book, essay, paper…)
+    type: string
+  - name: notes
+    label: Why I like it
+    type: rich-text
+    options:
+      format: markdown
+  - name: published
+    label: Show on the site
+    type: boolean
+    default: false
+    description: New entries start as drafts. Turn on when ready to show this on the website. Saved files remain
+      visible in the public GitHub repository.
+- name: art
+  label: Art & things
+  type: file
+  path: _data/art.yml
+  format: yaml
+  list: true
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: creator
+    label: Artist or creator
+    type: string
+  - name: url
+    label: Source link
+    type: string
+    required: false
+    pattern:
+      regex: ^https?://[^\s]+$
+      message: Use a full link starting with https:// or http://.
+  - name: image
+    label: Image
+    type: image
+  - name: image_alt
+    label: Image description
+    type: string
+    description: Describe the image for people using a screen reader.
+  - name: credit
+    label: Image credit
+    type: string
+  - name: notes
+    label: Why I like it
+    type: rich-text
+    options:
+      format: markdown
+  - name: published
+    label: Show on the site
+    type: boolean
+    default: false
+    description: New entries start as drafts. Turn on when ready to show this on the website. Saved files remain
+      visible in the public GitHub repository.
+- name: thoughts
+  label: Open thoughts & questions
+  type: collection
+  path: _posts
+  format: yaml-frontmatter
+  filename:
+    template: '{year}-{month}-{day}-{primary}.md'
+    field: create
+  view:
+    primary: title
+    fields:
+    - title
+    - published
+    sort:
+    - title
+    default:
+      sort: title
+      order: asc
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: subtitle
+    label: Subtitle
+    type: string
+  - name: description
+    label: Short description
+    type: text
+  - name: tags
+    label: Topics
+    type: string
+    list: true
+  - name: published
+    label: Publish on the site
+    type: boolean
+    default: false
+    description: New entries start as drafts. Turn on when ready to show this on the website. Saved files remain
+      visible in the public GitHub repository.
+  - name: hidden
+    label: Keep off the writings list and feed
+    type: boolean
+    default: false
+    description: A hidden, published post can still be read through its direct link.
+  - name: permalink
+    label: Permanent link
+    type: string
+    description: Kept unchanged for existing posts. New posts use their title in the link.
+    pattern:
+      regex: ^/[^\s]*$
+      message: Use a path starting with /.
+    default: /blog/:title
+    readonly: true
+  - name: authorship_note
+    label: About the writing
+    type: text
+    description: Shown beneath the post title. Update or clear it as the writing changes.
+  - name: epistemic_status
+    label: Status (e.g. personal essay or open question)
+    type: string
+  - name: epistemic_note
+    label: Note about the status
+    type: text
+  - name: body
+    label: Writing (Markdown)
+    type: code
+    options:
+      format: markdown
+    description: Write here. Markdown preserves the equations, footnotes, and theme layers in existing posts.
+- name: publications
+  label: Published research
+  type: file
+  path: _data/publications.yml
+  format: yaml
+  list: true
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: authors
+    label: Authors
+    type: string
+    required: true
+  - name: venue
+    label: Journal or conference
+    type: string
+    required: true
+  - name: year
+    label: Year
+    type: number
+    required: true
+  - name: pages
+    label: Pages (optional)
+    type: string
+  - name: url
+    label: Link
+    type: string
+    required: true
+    pattern:
+      regex: ^https?://[^\s]+$
+      message: Use a full link starting with https:// or http://.
+  - name: award
+    label: Award (optional)
+    type: string
+  - name: companion
+    label: Companion page (optional)
+    type: string
+    description: A local path such as /projects/ictss-playground/.
+    pattern:
+      regex: ^/[^\s]*$
+      message: Use a path starting with /.
+- name: home
+  label: Site wording
+  type: file
+  path: _data/home.yml
+  format: yaml
+  fields:
+  - name: title
+    label: Heading
+    type: string
+    required: true
+  - name: intro
+    label: Introduction
+    type: text
+    required: true
+  - name: writings_intro
+    label: Writings introduction
+    type: text
+  - name: readings_intro
+    label: Readings introduction
+    type: text
+  - name: art_intro
+    label: Art & things introduction
+    type: text
+  - name: footer
+    label: Footer line (optional)
+    type: string
+- name: about
+  label: About
+  type: file
+  path: about.md
+  format: yaml-frontmatter
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: body
+    label: About me (Markdown)
+    type: code
+    options:
+      format: markdown

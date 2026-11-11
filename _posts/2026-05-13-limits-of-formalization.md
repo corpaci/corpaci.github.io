@@ -6,6 +6,8 @@ permalink: /blog/limits-of-formalization
 tags: [formal-methods, ai-safety, thoughts]
 description: "What formal systems can and cannot reach, and what that means for transparent AI."
 epistemic_status: Exploratory ideas
+authorship_note: "My thoughts were messy, and Claude shaped them into the writing here. A mostly human-written version is in progress."
+published: true
 ---
 
 <!--
@@ -135,21 +137,12 @@ Diagonal results are proved under explicit hypotheses; underdetermination is a f
 
 ## 2 · The walls
 
-Here is a deliberately compressed intuition. In formal settings that satisfy the relevant coding and self-reference conditions, diagonal constructions can produce sentences a system cannot settle in the required way. Tarski's result motivates moving a truth definition to a metalanguage. Rice's theorem establishes undecidability for non-trivial extensional properties of computed functions. None of these statements licenses the broader slogan that meaning is never legible in mechanisms.
+What follows is a compression of my intuition. In formal settings that satisfy relevant coding and self-reference conditions, diagonal constructions can produce sentences a system cannot settle in the required way. Tarski's result supports the moving of a truth definition to a metalanguage. Rice's theorem establishes that non-trivial extensional properties of computed functions are undecidable. None of these statements covers that meaning is never legible.
 
-If you would rather feel this than take my word for it, the [limits/](/limits/) interactive walks the first steps by hand. Feel the walls before continuing.
-
-<div class="in-night" markdown="1">
-
-Stated more carefully: **Gödel** applies to consistent, effectively axiomatized systems with sufficient arithmetic strength. **Tarski** rules out an adequate internally definable truth predicate for the relevant language. **Turing** rules out a general halting decider. **Rice** covers non-trivial extensional properties of partial computable functions. **Löb** gives a precise result about internally formalized provability. **Lawvere** supplies a general fixed-point framework for several diagonal arguments. The later grumeter proposal depends on constructing fragments outside the relevant preconditions, not on assuming all weaker systems are automatically safe.
-
-</div>
-
-<div class="in-beyond" markdown="1">
+The later grumeter proposal depends on constructing fragments outside the relevant preconditions, not on assuming all weaker systems are automatically safe.
 
 The proved diagonal limits are structural within their hypotheses, not merely computationally expensive. **Speculative extrapolation:** increasing parameters, data, or FLOPs should not remove a limit once the relevant formal preconditions hold. Scaling may still change whether a practical system instantiates those preconditions and what useful work remains inside them.
 
-</div>
 
 ---
 

@@ -1,0 +1,50 @@
+---
+layout: page
+title: Writings
+permalink: /writings/
+subtitle_key: writings_intro
+description: Published research and open thoughts by Luiza Corpaci.
+---
+<nav class="section-nav" aria-label="Writing sections">
+  <a href="#published-research">Published research</a>
+  <a href="#open-thoughts">Open thoughts &amp; questions</a>
+</nav>
+
+<section class="writing-section" id="published-research" aria-labelledby="research-heading">
+  <h2 id="research-heading">Published research</h2>
+  {% for publication in site.data.publications %}
+  <article class="publication">
+    <h3><a href="{{ publication.url | escape }}">{{ publication.title | escape }}</a></h3>
+    <p class="publication-meta">{{ publication.authors | escape }}<br>{{ publication.venue | escape }} · {{ publication.year }}{% if publication.pages and publication.pages != empty %} · pp. {{ publication.pages }}{% endif %}</p>
+    {% if publication.award and publication.award != empty %}<p class="publication-award">{{ publication.award | escape }}</p>{% endif %}
+    <p><a href="{{ publication.url | escape }}">Read the paper</a>{% if publication.companion and publication.companion != empty %} · <a href="{{ publication.companion | relative_url }}">Interactive companion</a>{% endif %}</p>
+  </article>
+  {% endfor %}
+</section>
+
+{% assign visible_posts = site.posts | where_exp: "post", "post.hidden != true" %}
+{% assign posts_by_month = visible_posts | group_by_exp: "post", "post.date | date: '%B %Y'" %}
+
+<section class="posts" id="open-thoughts" aria-labelledby="thoughts-heading">
+  <h2 id="thoughts-heading">Open thoughts &amp; questions</h2>
+  {% for month_group in posts_by_month %}
+  <h3 class="timeline-month">{{ month_group.name }}</h3>
+  {% for post in month_group.items %}
+  <article class="post-card mb-3">
+    <time class="entry_date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
+    <h4 class="post-title">
+      <a href="{{ post.url | relative_url }}" class="entry_title">{{ post.title }}</a>
+      {%- if post.content contains 'class="in-night' %} <span class="stratum-glyph" title="deepens in night">◑</span>{% endif %}
+      {%- if post.content contains 'class="in-beyond' %} <span class="stratum-glyph" title="and further in spectrum">✺</span>{% endif %}
+      {% if post.authorship_note and post.authorship_note != empty %}
+      <a class="authorship-link" href="{{ post.url | relative_url }}#authorship-note">About the writing</a>
+      {% endif %}
+    </h4>
+  </article>
+  {% endfor %}
+  {% endfor %}
+
+  {% if visible_posts.size == 0 %}
+  <p class="text-muted">No posts yet. Check back soon!</p>
+  {% endif %}
+</section>
