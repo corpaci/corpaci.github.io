@@ -3,11 +3,11 @@ layout: page
 title: Writings
 permalink: /writings/
 subtitle_key: writings_intro
-description: Published research and open thoughts by Luiza Corpaci.
+description: Published research and short notes by Luiza Corpaci.
 ---
 <nav class="section-nav" aria-label="Writing sections">
   <a href="#published-research">Published research</a>
-  <a href="#open-thoughts">Open thoughts &amp; questions</a>
+  <a href="#open-thoughts">Notes &amp; essays</a>
 </nav>
 
 <section class="writing-section" id="published-research" aria-labelledby="research-heading">
@@ -17,7 +17,16 @@ description: Published research and open thoughts by Luiza Corpaci.
     <h3><a href="{{ publication.url | escape }}">{{ publication.title | escape }}</a></h3>
     <p class="publication-meta">{{ publication.authors | escape }}<br>{{ publication.venue | escape }} · {{ publication.year }}{% if publication.pages and publication.pages != empty %} · pp. {{ publication.pages }}{% endif %}</p>
     {% if publication.award and publication.award != empty %}<p class="publication-award">{{ publication.award | escape }}</p>{% endif %}
-    <p><a href="{{ publication.url | escape }}">Read the paper</a>{% if publication.companion and publication.companion != empty %} · <a href="{{ publication.companion | relative_url }}">Interactive companion</a>{% endif %}</p>
+    <p class="section-shortcuts">
+      <a href="{{ publication.url | escape }}">Paper</a>
+      {%- if publication.code and publication.code != empty %} <span aria-hidden="true">·</span> <a href="{{ publication.code | escape }}">Code</a>{% endif %}
+      {%- if publication.archive and publication.archive != empty %} <span aria-hidden="true">·</span> <a href="{{ publication.archive | escape }}">Archive</a>{% endif %}
+      {%- if publication.companion and publication.companion != empty -%}
+        {%- assign comp_href = publication.companion -%}
+        {%- unless comp_href contains '://' -%}{%- assign comp_href = comp_href | relative_url -%}{%- endunless -%}
+        <span aria-hidden="true">·</span> <a href="{{ comp_href }}">Interactive companion</a>
+      {%- endif %}
+    </p>
   </article>
   {% endfor %}
 </section>
@@ -26,7 +35,7 @@ description: Published research and open thoughts by Luiza Corpaci.
 {% assign posts_by_month = visible_posts | group_by_exp: "post", "post.date | date: '%B %Y'" %}
 
 <section class="posts" id="open-thoughts" aria-labelledby="thoughts-heading">
-  <h2 id="thoughts-heading">Open thoughts &amp; questions</h2>
+  <h2 id="thoughts-heading">Notes &amp; essays</h2>
   {% for month_group in posts_by_month %}
   <h3 class="timeline-month">{{ month_group.name }}</h3>
   {% for post in month_group.items %}

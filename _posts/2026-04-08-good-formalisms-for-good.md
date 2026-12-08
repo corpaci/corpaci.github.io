@@ -7,7 +7,7 @@ description: "The nature of good; verifiable vs validatable vs good; the gap bet
 epistemic_status: Research notes
 epistemic_note: These are provisional questions and prompts, not defended claims.
 authorship_note: "My thoughts were messy, and Claude shaped them into the writing here. A mostly human-written version is in progress."
-published: true
+published: false
 ---
 
 Working proposition: We may want a formalism for “good” that can be used in AI alignment.

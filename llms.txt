@@ -8,29 +8,18 @@
 
 ## Sections
 - /writings/: {{ site.data.home.writings_intro }}
-- /readings/: {{ site.data.home.readings_intro }}
-- /art/: {{ site.data.home.art_intro }}
-- /about/: background and contact links
+- /about/: background, mentoring, and contact links
 
 ## Published research
 {% for publication in site.data.publications %}- {{ publication.title }} — {{ publication.authors }}. {{ publication.venue }}, {{ publication.year }}. {{ publication.url }}
 {% endfor %}
-## Open thoughts and questions
+## Selected projects
+{% for item in site.data.work %}- {{ item.title }} ({{ item.venue }}): {{ item.summary }}
+{% endfor %}
+## Notes & essays
 {% assign visible_posts = site.posts | where_exp: "post", "post.hidden != true" %}{% for post in visible_posts %}- {{ post.url }}: {{ post.title }}{% if post.authorship_note and post.authorship_note != empty %}
   Authorship note: {{ post.authorship_note }}{% endif %}
 {% endfor %}
-## Related pages
-- /formalization-limits/
-- /interpretability-grounding/
-- /ai-safety/
-- /collective-intelligence/
-- /projects/sair-embedding-geometry/
-- /projects/bias-measurement/
-- /projects/ictss-playground/
-- /limits/
-- /map/
-- /collatz-chattie/
-
 ## Profiles
 {% for link in site.social.links %}- {{ link }}
 {% endfor %}

@@ -7,11 +7,11 @@ tags: [hardware-assurance, formal-methods, ai-safety, lean]
 description: "What can a verifier conclude from a chip's report? A small FPGA project at CAISH, and the gap between an assurance claim and what the circuit actually guarantees."
 epistemic_status: Project note
 epistemic_note: A one-week prototype. The measurements below concern one small policy-gate design targeting a Lattice ECP5 FPGA.
-authorship_note: "My thoughts were messy, and Claude shaped them into the writing here. A mostly human-written version is in progress."
+authorship_note: "Drafted from my notes with AI editing assistance."
 published: true
 ---
 
-Suppose an AI agreement limits the size of training runs. How could a verifier check compliance without simply trusting the operator? Hardware could provide part of the evidence. But now we need to trust the device producing it.
+Suppose an AI agreement limits training-run compute. To check compliance without relying on operator self-reporting, a verifier could draw evidence from hardware—which shifts the trust question onto the device producing that report.
 
 In August 2026, I explored that question as a participant in the [Cambridge AI Safety Hub's Hardware Assurance Programme](https://caish.org/hardware). I worked with Boyd Kane on *Rapidly Deployable Trusted Hardware*, advised by Jacob Lagerros.
 

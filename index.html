@@ -1,24 +1,54 @@
 ---
 layout: default
-description: "A place for my thoughts, research, readings, and things I like."
+description: "Luiza Corpaci — AI safety researcher working on specification drift, formal verification, and hardware assurance."
 ---
 <div class="home-identity">
   <h1>{{ site.data.home.title | escape }}</h1>
   <p>{{ site.data.home.intro | escape }}</p>
+  <p class="section-shortcuts">
+    <a href="{{ '/writings/' | relative_url }}">Writings</a>
+    <span aria-hidden="true">·</span>
+    <a href="{{ '/about/' | relative_url }}">About &amp; contact</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/corpaci">GitHub</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://scholar.google.com/citations?user=OhRQsPAAAAAJ">Google Scholar</a>
+  </p>
 </div>
 
 <div class="home-sections">
-  <section id="writing">
-    <h2><a href="{{ '/writings/' | relative_url }}">Writings <span aria-hidden="true">→</span></a></h2>
-    <p>{{ site.data.home.writings_intro | escape }}</p>
-    <p class="section-shortcuts"><a href="{{ '/writings/#published-research' | relative_url }}">Published research</a> <span aria-hidden="true">·</span> <a href="{{ '/writings/#open-thoughts' | relative_url }}">Open thoughts &amp; questions</a></p>
+  <section id="selected-work" aria-labelledby="work-heading">
+    <h2 id="work-heading">Selected work</h2>
+    {% for item in site.data.work %}
+    <article class="publication">
+      <h3>{{ item.title | escape }}</h3>
+      <p class="publication-meta">{{ item.venue | escape }}</p>
+      <p>{{ item.summary | escape }}</p>
+      <p class="section-shortcuts">
+        {% for link in item.links -%}
+          {%- assign href = link.url -%}
+          {%- unless href contains '://' -%}{%- assign href = href | relative_url -%}{%- endunless -%}
+          <a href="{{ href }}">{{ link.label | escape }}</a>{% unless forloop.last %} <span aria-hidden="true">·</span> {% endunless %}
+        {%- endfor %}
+      </p>
+    </article>
+    {% endfor %}
   </section>
-  <section>
-    <h2><a href="{{ '/readings/' | relative_url }}">Readings <span aria-hidden="true">→</span></a></h2>
-    <p>{{ site.data.home.readings_intro | escape }}</p>
+
+  {% assign visible_posts = site.posts | where_exp: "post", "post.hidden != true" %}
+  {% if visible_posts.size > 0 %}
+  <section id="writing" aria-labelledby="writing-heading">
+    <h2 id="writing-heading"><a href="{{ '/writings/#open-thoughts' | relative_url }}">Notes &amp; essays <span aria-hidden="true">→</span></a></h2>
+    {% for post in visible_posts limit:5 %}
+    <article class="post-card mb-3">
+      <time class="entry_date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
+      <h3 class="post-title">
+        <a href="{{ post.url | relative_url }}" class="entry_title">{{ post.title }}</a>
+        {%- if post.content contains 'class="in-night' %} <span class="stratum-glyph" title="deepens in night">◑</span>{% endif %}
+        {%- if post.content contains 'class="in-beyond' %} <span class="stratum-glyph" title="and further in spectrum">✺</span>{% endif %}
+      </h3>
+    </article>
+    {% endfor %}
   </section>
-  <section>
-    <h2><a href="{{ '/art/' | relative_url }}">Art &amp; things <span aria-hidden="true">→</span></a></h2>
-    <p>{{ site.data.home.art_intro | escape }}</p>
-  </section>
+  {% endif %}
 </div>

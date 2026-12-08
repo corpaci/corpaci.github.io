@@ -21,9 +21,13 @@
     {% if content contains 'class="in-night' or content contains 'class="in-beyond' or content contains 'class="night-only' or content contains 'class="beyond-only' %}{% assign has_strata = true %}{% endif %}
     <div class="nav-links">
       <a class="nav-link{% if page.url == '/writings/' or page.layout == 'post' %} active{% endif %}"{% if page.url == '/writings/' %} aria-current="page"{% endif %} href="{{ '/writings/' | relative_url }}">Writings</a>
+      {% if site.data.readings and site.data.readings.size > 0 %}
       <a class="nav-link{% if page.url == '/readings/' %} active{% endif %}"{% if page.url == '/readings/' %} aria-current="page"{% endif %} href="{{ '/readings/' | relative_url }}">Readings</a>
+      {% endif %}
+      {% if site.data.art and site.data.art.size > 0 %}
       <a class="nav-link{% if page.url == '/art/' %} active{% endif %}"{% if page.url == '/art/' %} aria-current="page"{% endif %} href="{{ '/art/' | relative_url }}">Art &amp; things</a>
-      <a class="nav-link{% if page.url == '/about/' %} active{% endif %}" href="/about/">About</a>
+      {% endif %}
+      <a class="nav-link{% if page.url == '/about/' %} active{% endif %}"{% if page.url == '/about/' %} aria-current="page"{% endif %} href="/about/">About</a>
       <button class="theme-toggle{% if has_strata %} theme-toggle-breathe{% endif %}" onclick="toggleTheme()" aria-label="Switch theme (day / night / spectrum)">◐</button>
     </div>
   </nav>
@@ -35,7 +39,7 @@
   <footer class="footer mt-5 py-4">
     <div class="container footer-content">
       {% if site.data.home.footer and site.data.home.footer != empty %}<p class="footer-ethos">{{ site.data.home.footer | escape }}</p>{% endif %}
-      <p>&copy; {{ site.time | date: '%Y' }} Luiza <span aria-hidden="true">·</span> <a href="{{ '/edit/' | relative_url }}">Edit site</a></p>
+      <p>&copy; {{ site.time | date: '%Y' }} Luiza Corpaci</p>
     </div>
   </footer>
 

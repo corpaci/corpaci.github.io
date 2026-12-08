@@ -1,3 +1,12 @@
+- title: "When Specifications Drift: Measuring Semantic Preservation Across LLM Representations"
+  authors: "M. A. Patel, L. C. Corpaci"
+  venue: "NeurIPS 2026 Workshop on AI for Verifiable Coding (VeriCodeGen)"
+  year: 2026
+  url: "https://github.com/corpaci/SpecDrift/blob/main/submission/paper.pdf"
+  code: "https://github.com/corpaci/SpecDrift"
+  archive: "https://doi.org/10.5281/zenodo.23392977"
+  companion: "https://corpaci.com/fork-this-spec/"
+
 - title: "Estimating Combinatorial t-Way Coverage Based on Matrix Complexity Metrics"
   authors: "L. Corpaci, M. Wagner, S. Raubitzek, L. Kampel, K. Mallinger, D. E. Simos"
   venue: "ICTSS 2024"

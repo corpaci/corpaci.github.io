@@ -1,0 +1,44 @@
+- title: "When Specifications Drift: Measuring Semantic Preservation Across LLM Representations"
+  venue: "NeurIPS 2026 VeriCodeGen Workshop (Poster)"
+  summary: "Evaluated 9 LLMs across 18 representations of 500 algebraic equations against ~22M proven implications. Proven semantic recovery ranged from 73.7% to 8.5%; under look-alike variable names, 30% of outputs were provably weaker while still passing verifiers."
+  links:
+    - label: "Paper (PDF)"
+      url: "https://github.com/corpaci/SpecDrift/blob/main/submission/paper.pdf"
+    - label: "Code"
+      url: "https://github.com/corpaci/SpecDrift"
+    - label: "Archive (DOI)"
+      url: "https://doi.org/10.5281/zenodo.23392977"
+
+- title: "Small edits. Different worlds."
+  venue: "Swiss AI Safety Days 2026 (ETH Zürich)"
+  summary: "Interactive compute-budget specification-drift game testing how far a safety rule can drift while every edit looks reasonable, and whether hurried reviewers with AI critics catch the gap."
+  links:
+    - label: "Interactive site"
+      url: "https://corpaci.com/fork-this-spec/"
+    - label: "Code"
+      url: "https://github.com/corpaci/fork-this-spec"
+
+- title: "Rapidly Deployable Trusted Hardware"
+  venue: "CAISH Hardware Assurance Programme (2026)"
+  summary: "End-to-end Lean-to-RTL and RTL-to-Lean policy-gate prototype on a Lattice ECP5 FPGA (with Boyd Kane, advised by Jacob Lagerros)—measuring area, timing, proof-checkability costs, and remaining hardware trust gaps."
+  links:
+    - label: "Project note"
+      url: "/blog/rapidly-deployable-trusted-hardware"
+    - label: "Slides (PDF)"
+      url: "/assets/presentations/caish-rapidly-deployable-trusted-hardware.pdf"
+
+- title: "ARC White-Box Estimation Challenge 2026"
+  venue: "Team EscAI · Open research corpus"
+  summary: "Compute-metered cumulant propagation for estimating expected outputs of deep ReLU MLPs from weights alone, documenting the eps² slice-fidelity wall, cost-floor lemmas, and accuracy-by-cancellation traps."
+  links:
+    - label: "Code & dead-end catalogue"
+      url: "https://github.com/corpaci/ARCwhitebox"
+
+- title: "Estimating Combinatorial t-Way Coverage Based on Matrix Complexity Metrics"
+  venue: "ICTSS 2024 · Best Paper Award"
+  summary: "Structural matrix-complexity estimators for combinatorial t-way testing coverage, developed at SBA Research Vienna."
+  links:
+    - label: "Paper (DOI)"
+      url: "https://doi.org/10.1007/978-3-031-80889-0_1"
+    - label: "Interactive playground"
+      url: "/projects/ictss-playground/"

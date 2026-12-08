@@ -7,7 +7,7 @@ tags: [formal-methods, ai-safety, thoughts]
 description: "What formal systems can and cannot reach, and what that means for transparent AI."
 epistemic_status: Exploratory ideas
 authorship_note: "My thoughts were messy, and Claude shaped them into the writing here. A mostly human-written version is in progress."
-published: true
+published: false
 ---
 
 <!--
