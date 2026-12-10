@@ -9,7 +9,6 @@ tags:
   - hardware-assurance
   - formal-methods
   - ai-safety
-  - lean
 published: true
 hidden: false
 permalink: /blog/rapidly-deployable-trusted-hardware
