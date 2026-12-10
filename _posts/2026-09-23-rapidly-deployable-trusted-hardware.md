@@ -57,6 +57,6 @@ From my brief experience with hardware assurance, I saw the first snippets of ho
 
 The thought I carry forward is on how to make more of this chain('s parts) independently checkable, while keeping the hardware practical to build and deploy.
 
-[Presentation (PDF)]({{ '/assets/presentations/caish-rapidly-deployable-trusted-hardware.pdf' | relative_url }}). 
+For some additional context, here's the [presentation (PDF)]({{ '/assets/presentations/caish-rapidly-deployable-trusted-hardware.pdf' | relative_url }}).
 
 If you are working on hardware assurance or formal methods for AI governance, I'd be glad to [merge thoughts](/about/#contact).
