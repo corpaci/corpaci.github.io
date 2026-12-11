@@ -1,15 +1,22 @@
 ---
 layout: post
-title: "The Limits of Formalization for AI Safety"
+title: The Limits of Formalization for AI Safety
 subtitle: "or: my understanding on ((the limits of) formalizations for) AI (Safety)"
-permalink: /blog/limits-of-formalization
-tags: [formal-methods, ai-safety, thoughts]
-description: "What formal systems can and cannot reach, and what that means for transparent AI."
-epistemic_status: Exploratory ideas
-authorship_note: "My thoughts were messy, and Claude shaped them into the writing here. A mostly human-written version is in progress."
+description: >-
+  What formal systems can and cannot reach, and what that means for transparent
+  AI.
+tags:
+  - formal-methods
+  - ai-safety
+  - thoughts
 published: true
+hidden: false
+permalink: /blog/limits-of-formalization
+authorship_note: >-
+  My thoughts were messy, and Claude shaped them into the writing here. A mostly
+  human-written version is in progress.
+epistemic_status: Exploratory ideas
 ---
-
 <!--
 LAYERING CONVENTION (additive, one class per stratum: cumulativity is in the CSS):
   - plain text  -> base / LIGHT (day, night, spectrum)  = the general-reader post, complete on its own
@@ -20,25 +27,23 @@ night adds the precise results under each beat; spectrum adds the leaps beyond t
 Rule for color: it may only contain a step of inference past what dark established, never just "more detail."
 -->
 
-[Mathematics](https://github.com/leanprover-community/mathlib4) is going into Lean. Same for [computer science](https://github.com/leanprover/cslib) and [physics](https://github.com/leanprover-community/physlib). It looks like the old dreams of capturing reality in symbols and having machine-decidable claims are arriving. I think now is a good time to explore what can be formalized, and what can't.
+[Mathematics](https://github.com/leanprover-community/mathlib4) is going into Lean. Same for [computer science](https://github.com/leanprover/cslib) and [physics](https://github.com/leanprover-community/physlib). It looks like capturing reality in symbols and having machine-decidable claims is reachable. On one of my day wonders, I thought it's a good time to explore what can be formalized, and what can't.
 
 <div class="in-night" markdown="1">
-I also think that any now is a good now to explore the limits of formalization.  
-
+I also think that any now is a good now to (re)explore the limits of formalization.  
 </div>
-
 
 I used my [ml4good](https://ml4good.org/) project time to map this space, to understand what's possible and find senseful paths into the field. Here are my gathered thoughts on the topic in hope they're useful to others (future me included, in case she strays into fuzzy ideals). Toggle up & enjoy the ride!
 
-Formalization can be seen as the construction in a system of symbols and rules of a claim. 
+Formalization can mean many things, as understood in the process of me admitting my recent quest and either being asked what I mean by formalization or being answered with a definition not quite identical to what I meant. 
 
-Verification sets correctness relative to a specification by following a rigorous proccedure to check if a judgement holds of that representation.
+What I chose to go with is to see formalization as a construction in a system of symbols and rules of a claim. 
+
+Throgh verification we endeavour to determine correctness relative to a specification by following a proccedure that checks if a judgement holds of that representation.
 
 ---
 
-## Dreaming of a perfect language
-
-Reality is out there, behind the shadows, as Plato had it. Not all of it is in reach of our instruments, but there nonetheless. The project of reason is a bet that if we sharpen our language enough, its structure lines up with the structure of the world.
+This quest, as many others, starts long ago. Reality is out there, behind the shadows, as Plato had it. Not all of it is in reach of our instruments, but there nonetheless. The project of reason is a bet that if we sharpen our language enough, its structure lines up with the structure of the world.
 
 Leibniz wanted a "*characteristica universalis*", a precise language in which disputes could be settled by calculation: *let there be compute*. 
 
@@ -318,49 +323,5 @@ Counterexamples to the framing remain the most useful thing you can send me, and
 
 </div>
 
----
 
-## From Plato to here, in one view
-
-*Conceptual compression; the arrows mark associations, not logical entailments.*
-
-```
-Reality exists
-  ~> reason can reach it
-    ~> formalize everything
-      ~> formal checks remain relative to representations
-        ~> build the language anyway
-          ~> the language is too small (Cantor)
-            ~> self-reference breaks it (Russell)
-              ~> even fixed, incomplete (Gödel)
-                ~> truth requires metalanguage (Tarski)
-                  ~> general halting is undecidable (Turing)
-                    ~> extensional program properties face Rice's theorem
-                      ~> internal reflection is constrained (Löb)
-                        ~> translation underdetermined (Quine)
-                          ~> meaning is use (Wittgenstein)
-                            ~> diagonal family compared by Lawvere
-~> formalize physics: deductive skeleton goes in,
-                      empirical correspondence stays out
-~> and the diagonals come back in matter:
-     spectral gap undecidable (Cubitt-Pérez-García-Wolf)
-     particle paths undecidable (Cardona et al.)
-~> two reporters: unbounded translator risks the diagonals,
-                  simulator defers self-reference by changing target
-~> grumeter: proposed third path ;
-             scoped fragment,
-             external metalanguage,
-             honest silence, where scope is fixed by construction
-~> optimize toward it:
-     external checker as training signal
-     + explicit scope as output
-     + reward silence outside scope
-     + penalize type-level violations
-     + diverse domains for generalization
-~> grounded in relative understandings
-  all the way down
-```
-
----
-
-*Feedback welcome, especially counterexamples to the grumeter framing.*
+*Feedback welcome, especially counterexamples to any of the thoughts here.*
