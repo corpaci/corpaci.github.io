@@ -34,8 +34,11 @@
 
   <footer class="footer mt-5 py-4">
     <div class="container footer-content">
-      {% if site.data.home.footer and site.data.home.footer != empty %}<p class="footer-ethos">{{ site.data.home.footer | escape }}</p>{% endif %}
-      <p>&copy; {{ site.time | date: '%Y' }} Luiza <span aria-hidden="true">·</span> <a href="{{ '/edit/' | relative_url }}">Edit site</a></p>
+      <div>
+        {% if site.data.home.footer and site.data.home.footer != empty %}<p class="footer-ethos">{{ site.data.home.footer | escape }}</p>{% endif %}
+        <p>&copy; {{ site.time | date: '%Y' }} Luiza <span aria-hidden="true">·</span> <a href="{{ '/edit/' | relative_url }}">Edit site</a></p>
+      </div>
+      {% include one-of-two.html %}
     </div>
   </footer>
 

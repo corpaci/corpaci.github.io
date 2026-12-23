@@ -39,3 +39,9 @@ defaults:
       type: "posts"
     values:
       layout: post
+
+# Keep the original design archive out of the published site.
+exclude:
+  - avocado-heart-link.zip
+  - Gemfile
+  - Gemfile.lock

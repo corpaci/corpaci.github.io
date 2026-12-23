@@ -561,7 +561,23 @@ img {
 }
 
 .footer-content {
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.footer-content p:last-child {
+  margin-bottom: 0;
+}
+
+.footer .one-of-two {
+  margin-left: auto;
+}
+
+.footer .one-of-two__face {
+  margin: 0;
 }
 
 .footer-ethos {
@@ -1049,4 +1065,133 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   font-weight: 400;
   letter-spacing: normal;
   color: var(--text-secondary);
+}
+
+/* "This website is one of two." — avocado heart link.
+   Reference implementation. Keep the values marked [fixed] identical on both
+   sites so the mark looks and moves the same everywhere; the ones marked
+   [tune] may be adapted to the host site. */
+
+.one-of-two {
+  /* [tune] size of the heart; everything else scales from it */
+  --oot-size: 40px;
+  /* [tune] text colour; defaults to the surrounding text colour */
+  --oot-color: currentColor;
+
+  /* [fixed] motion */
+  --oot-flip-ms: 700ms;
+  --oot-flip-ease: cubic-bezier(.34, 1.36, .64, 1); /* small overshoot = the little wobble */
+  --oot-hint-ms: 280ms;
+  --oot-hint-delay: 140ms;
+
+  display: inline-flex;
+  flex-direction: row-reverse;   /* heart sits on the outer (right) edge */
+  align-items: center;
+  gap: calc(var(--oot-size) * .3);
+  color: var(--oot-color);
+  text-decoration: none;
+  line-height: 1.25;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Bottom-left placement: put the heart on the left instead. */
+.one-of-two--left { flex-direction: row; }
+.one-of-two--left .one-of-two__text { text-align: left; }
+
+/* ---- the heart ---------------------------------------------------------- */
+
+.one-of-two__heart {
+  flex: none;
+  width: var(--oot-size);
+  height: var(--oot-size);
+  perspective: calc(var(--oot-size) * 4);           /* [fixed] */
+}
+
+.one-of-two__heart,
+.one-of-two__flip { display: block; }
+
+.one-of-two__flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--oot-flip-ms) var(--oot-flip-ease);
+}
+
+.one-of-two__face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.one-of-two__face--back { transform: rotateY(180deg); }
+
+/* ---- the text ----------------------------------------------------------- */
+
+.one-of-two__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+.one-of-two--left .one-of-two__text { align-items: flex-start; }
+
+.one-of-two__line {
+  font-size: calc(var(--oot-size) * .325);            /* 13px at 40px */
+  letter-spacing: .01em;
+  opacity: .85;
+  transition: opacity var(--oot-hint-ms) ease;
+}
+
+.one-of-two__hint {
+  font-size: calc(var(--oot-size) * .275);            /* 11px at 40px */
+  letter-spacing: .02em;
+  opacity: 0;                                         /* space is reserved: no layout jump */
+  transform: translateY(-3px);
+  transition:
+    opacity var(--oot-hint-ms) ease,
+    transform var(--oot-hint-ms) ease;
+}
+
+/* ---- hover / keyboard focus -------------------------------------------- */
+
+.one-of-two:hover .one-of-two__flip,
+.one-of-two:focus-visible .one-of-two__flip {
+  transform: rotateY(180deg) translateY(-2px);
+}
+.one-of-two:hover .one-of-two__line,
+.one-of-two:focus-visible .one-of-two__line { opacity: 1; }
+.one-of-two:hover .one-of-two__hint,
+.one-of-two:focus-visible .one-of-two__hint {
+  opacity: .6;
+  transform: none;
+  transition-delay: var(--oot-hint-delay);
+}
+
+.one-of-two:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* ---- touch screens: no hover, so show the hint from the start ----------- */
+
+@media (hover: none) {
+  .one-of-two__hint { opacity: .6; transform: none; }
+  .one-of-two:active .one-of-two__flip { transform: rotateY(180deg); }
+}
+
+/* ---- reduced motion: cross-fade instead of flipping --------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .one-of-two__flip { transition: none; transform: none !important; }
+  .one-of-two__face--back { transform: none; opacity: 0; transition: opacity 200ms ease; }
+  .one-of-two:hover .one-of-two__face--back,
+  .one-of-two:focus-visible .one-of-two__face--back { opacity: 1; }
+  .one-of-two__hint { transform: none !important; }
 }
