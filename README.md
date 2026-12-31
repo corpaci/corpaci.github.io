@@ -66,3 +66,18 @@ Older pages in `research/` and `projects/`, and text in `_drafts/`, retain their
 - Rewrite the attributed posts and review older research/project pages in Luiza's own voice.
 
 The site build and content rendering can be checked locally. Browser saves require the GitHub connection and deployment before they can be verified end to end.
+
+### Population atlas
+
+The full-screen [Where we live](/wherewelive/) page is a static adaptation of the
+Energy-info map-visualisations project. Serve it over HTTP with the rest of
+the site. No Python server is needed. The globe, 4–64 km population tiles,
+country boundaries and GeoNames search index are local. At finer scales
+the browser requests byte ranges from the public 2020 GHS-POP GeoTIFFs on
+AWS. Those requests reveal the grid areas being viewed to the data host.
+
+To refresh the local files from the original project's prepared datasets,
+run `python3 _tools/export_atlas.py ../Energy-info/map-visualisations` from
+this repository with Rasterio available. The exporter also looks for the
+original project's .deps directory. The map interface, embedded migration
+data and iris texture are maintained separately in `wherewelive/`.
