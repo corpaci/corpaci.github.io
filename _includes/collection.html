@@ -5,7 +5,7 @@
     <h2>{% if entry.url and entry.url != empty %}<a href="{{ entry.url | escape }}">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h2>
     {% assign creator = entry.author | default: entry.creator %}
     {% if creator or entry.kind %}
-    <p class="collection-meta">{{ creator | escape }}{% if creator and entry.kind %} · {% endif %}{{ entry.kind | escape }}</p>
+    <p class="collection-meta">{{ creator | escape }}{% if creator and entry.kind %}, {% endif %}{{ entry.kind | escape }}</p>
     {% endif %}
     {% if entry.image and entry.image != empty %}
     <figure>

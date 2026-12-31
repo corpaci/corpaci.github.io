@@ -302,7 +302,7 @@ The rule is local and simple; its repeated behavior is not. Try a starting value
   <section class="cz-panel" aria-labelledby="cz-map-title">
     <div class="cz-panel-head">
       <div>
-        <span class="cz-kicker">Plot 01 · The rule</span>
+        <span class="cz-kicker">Plot 01. The rule</span>
         <h2 class="cz-panel-title" id="cz-map-title">One step over the naturals</h2>
         <p class="cz-panel-copy">Each point is $(n,T(n))$. The two straight branches are sampled on alternating integers.</p>
       </div>
@@ -324,7 +324,7 @@ The rule is local and simple; its repeated behavior is not. Try a starting value
   <section class="cz-panel" aria-labelledby="cz-primes-title">
     <div class="cz-panel-head">
       <div>
-        <span class="cz-kicker">Plot 02 · The iteration</span>
+        <span class="cz-kicker">Plot 02. The iteration</span>
         <h2 class="cz-panel-title" id="cz-primes-title">Trajectories of the first 50 primes</h2>
         <p class="cz-panel-copy">Here the horizontal axis is iteration $k$, and each colored path is $(k,T^k(p))$ for one prime $p$.</p>
       </div>
@@ -334,8 +334,8 @@ The rule is local and simple; its repeated behavior is not. Try a starting value
     </div>
     <div class="cz-metrics">
       <div class="cz-metric"><span class="cz-metric-label">Paths</span><span class="cz-metric-value">50</span></div>
-      <div class="cz-metric"><span class="cz-metric-label">Longest path</span><span class="cz-metric-value" id="cz-prime-longest">—</span></div>
-      <div class="cz-metric"><span class="cz-metric-label">Highest peak</span><span class="cz-metric-value" id="cz-prime-peak">—</span></div>
+      <div class="cz-metric"><span class="cz-metric-label">Longest path</span><span class="cz-metric-value" id="cz-prime-longest">…</span></div>
+      <div class="cz-metric"><span class="cz-metric-label">Highest peak</span><span class="cz-metric-value" id="cz-prime-peak">…</span></div>
     </div>
     <div class="cz-chart-wrap cz-chart-wrap-tall">
       <canvas id="cz-prime-chart" role="img" aria-label="Iterated Collatz trajectories of the first 50 prime numbers"></canvas>
@@ -346,7 +346,7 @@ The rule is local and simple; its repeated behavior is not. Try a starting value
   <section class="cz-panel" aria-labelledby="cz-gravity-title">
     <div class="cz-panel-head">
       <div>
-        <span class="cz-kicker">Plot 03 · A chosen potential</span>
+        <span class="cz-kicker">Plot 03. A chosen potential</span>
         <h2 class="cz-panel-title" id="cz-gravity-title">A Collatz gravity well?</h2>
         <p class="cz-panel-copy">Every displayed state is placed at a radius determined by how many steps remain before it first reaches the cycle $C=\{1,2,4\}$.</p>
       </div>
@@ -357,9 +357,9 @@ The rule is local and simple; its repeated behavior is not. Try a starting value
       </label>
     </div>
     <div class="cz-metrics">
-      <div class="cz-metric"><span class="cz-metric-label">Distinct states</span><span class="cz-metric-value" id="cz-gravity-nodes">—</span></div>
-      <div class="cz-metric"><span class="cz-metric-label">Deepest layer</span><span class="cz-metric-value" id="cz-gravity-depth">—</span></div>
-      <div class="cz-metric"><span class="cz-metric-label">Reached the cycle</span><span class="cz-metric-value" id="cz-gravity-reached">—</span></div>
+      <div class="cz-metric"><span class="cz-metric-label">Distinct states</span><span class="cz-metric-value" id="cz-gravity-nodes">…</span></div>
+      <div class="cz-metric"><span class="cz-metric-label">Deepest layer</span><span class="cz-metric-value" id="cz-gravity-depth">…</span></div>
+      <div class="cz-metric"><span class="cz-metric-label">Reached the cycle</span><span class="cz-metric-value" id="cz-gravity-reached">…</span></div>
     </div>
     <div class="cz-gravity-wrap" id="cz-gravity-wrap">
       <canvas id="cz-gravity" role="img" aria-label="Radial Collatz graph where radius represents steps remaining to the 4 2 1 cycle"></canvas>

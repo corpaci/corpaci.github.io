@@ -2,7 +2,7 @@
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore where people lived in 2020, from a globe of inhabited places to population estimates for individual hectares.">
-<title>Where we live · Population atlas</title>
+<title>Where we live | Population atlas</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#080a0f;color:#f5f1e8;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;overflow:hidden}canvas{width:100%;height:100%;position:fixed;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 header,footer{position:fixed;left:3vw;right:3vw;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:0 1px 5px #000}header{top:26px}footer{bottom:22px;align-items:flex-end}
@@ -48,7 +48,7 @@ details[open]{max-height:65vh;overflow:auto}
 @media(max-width:600px){#context{top:148px}input{font-size:16px}#search{margin-right:46px;width:40vw}#mode{padding:7px 8px}}
 </style>
 <canvas aria-label="Interactive globe. Drag or use arrow keys to rotate, plus and minus to zoom, Home to reset."></canvas>
-<header><div><a class="back" href="../">← Luiza Corpaci</a><h1>Where we live</h1><div id="phase">Settlements · 2020</div><button id="mode">Show population</button></div>
+<header><div><a class="back" href="../">← Luiza Corpaci</a><h1>Where we live</h1><div id="phase">Settlements 2020</div><button id="mode">Show population</button></div>
 <div id="search"><svg width="18" height="18" fill="none" stroke="#cbcbd0" stroke-width="1.6"><circle cx="7" cy="7" r="5.5"/><path d="M11 11l5 5"/></svg><input aria-label="Find a settlement" placeholder="Find a place" autocomplete="off"><div id="matches"></div></div><button id="fullscreen" title="Enter fullscreen" aria-label="Enter fullscreen" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path class="expand" d="M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13"/><path class="shrink" d="M7 2V7H2 M18 7H13V2 M13 18V13H18 M2 13H7V18"/></svg></button></header>
 <div id="status" role="status"></div>
 <div id="context" hidden></div>

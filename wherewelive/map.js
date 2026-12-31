@@ -1002,7 +1002,7 @@ function drawOverlays(left,top){
    try{
     ctx.globalAlpha=opacity;
     layer.draw(ctx,view);
-    labels.push([layer.label,layer.scale,layer.period,layer.source].join(' · '))
+    labels.push([layer.label,layer.scale,layer.period,layer.source].join(', '))
    }catch(error){
     layer.enabled=false;console.error(layer.id,error)
    }finally{ctx.restore();ctx.beginPath()}
@@ -1094,7 +1094,7 @@ function draw(now){
  if(overlays.size)drawOverlays(left,top);
  level=modeMix<.5?0:grid;
  const missing=need?shown.filter(t=>!cache.has(t.url)):[];
- $('#status').textContent=missing.some(t=>failed.has(t.url))?'Some data unavailable · retrying':missing.length?'Loading '+year+' population…':!blocks&&!modeMix?'Loading settlements…':'';
+ $('#status').textContent=missing.some(t=>failed.has(t.url))?'Some data unavailable. Retrying':missing.length?'Loading '+year+' population…':!blocks&&!modeMix?'Loading settlements…':'';
  $('#jump').hidden=m<fit*.85||m>fit*1.1;
  mode.hidden=distant;
  $('#plus').disabled=false;$('#minus').disabled=m===far&&!parents.length;
@@ -1106,9 +1106,9 @@ function draw(now){
  const label=[level,year,close,symbolic,distant].join('/');
  if(lastLabel!==label){
   lastLabel=label;
-  $('#phase').textContent=level?'Population · '+year:'Settlements · 2020';
+  $('#phase').textContent=level?'Population '+year:'Settlements 2020';
   $('#key').innerHTML=distant?'A pale blue dot':close?'One dot ≈ one resident':level?'0<span id="gradient"></span>50k+ people / km²':'● &nbsp; Sampled inhabited areas';
-  $('#note').textContent=distant?'Scroll in to return':close?(symbolic?'Symbolic view · One iris per dot':'One circle = 1 hectare · Symbolic positions'):level?(level>=1000?level/1000+' km':level+' m')+' cells · Log scale · Hover for estimates':'Scroll to zoom · Drag to rotate';
+  $('#note').textContent=distant?'Scroll in to return':close?(symbolic?'Symbolic view. One iris per dot':'One circle = 1 hectare. Symbolic positions'):level?(level>=1000?level/1000+' km':level+' m')+' cells, log scale. Hover for estimates':'Scroll to zoom. Drag to rotate';
  }
  const k=10**Math.floor(Math.log10(100*m)),d=[5,2,1].find(v=>v*k<=100*m)*k;
  if(!symbolic){
@@ -1123,7 +1123,7 @@ function draw(now){
 const migration=JSON.parse($('#migration').textContent||'{}');
 function migrationText(country,yr){
  const value=migration[country]?.[(yr-1975)/5];
- return value==null?'':('Net migration · '+yr+'  '+signed(value))
+ return value==null?'':('Net migration '+yr+'  '+signed(value))
 }
 function signed(value){
  return (value>0?'+':value<0?'−':'')+fmt(Math.abs(value))
@@ -1169,7 +1169,7 @@ function inspect(){
   if(!layer.enabled||!layer.sample)continue;
   try{
    const value=layer.sample(X,Y,m);
-   if(value!=null)info.push(layer.label+' · '+value+' · '+layer.period)
+   if(value!=null)info.push(layer.label+', '+value+', '+layer.period)
   }catch(error){layer.enabled=false;console.error(layer.id,error);queue()}
  }
  if(!info.length){tip.hidden=true;return}
@@ -1228,7 +1228,7 @@ input.oninput=()=>{
   if(input.value.trim()!==q||document.activeElement!==input)return;
   if(!results.length)matches.textContent='Try another spelling';
   for(const [name,cc,lat,lon] of results.slice(0,6)){
-   const btn=document.createElement('button');btn.textContent=name+' · '+cc;
+   const btn=document.createElement('button');btn.textContent=name.replace(/\u00b7/g,' ')+', '+cc;
    btn.onclick=()=>{matches.replaceChildren();input.value='';input.blur();fly(...project(lat,lon),8)};
    matches.append(btn)
   }

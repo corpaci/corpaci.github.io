@@ -13,7 +13,7 @@
 - /about/: background and contact links
 
 ## Published research
-{% for publication in site.data.publications %}- {{ publication.title }} — {{ publication.authors }}. {{ publication.venue }}, {{ publication.year }}. {{ publication.url }}
+{% for publication in site.data.publications %}- {{ publication.title }} by {{ publication.authors }}. {{ publication.venue }}, {{ publication.year }}. {{ publication.url }}
 {% endfor %}
 ## Open thoughts and questions
 {% assign visible_posts = site.posts | where_exp: "post", "post.hidden != true" %}{% for post in visible_posts %}- {{ post.url }}: {{ post.title }}{% if post.authorship_note and post.authorship_note != empty %}

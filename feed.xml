@@ -20,7 +20,7 @@ layout: null
       <id>{{ post.id | absolute_url | xml_escape }}</id>
       {% comment %}
         Ship the NIGHT view: keep base prose and .in-night blocks, strip
-        spectrum-only <div class="in-beyond"> blocks. String-level filter —
+        spectrum-only <div class="in-beyond"> blocks. String-level filter.
         it drops everything from each opening tag to the first following
         </div>, so in-beyond blocks in posts must not contain nested divs.
       {% endcomment %}

@@ -147,7 +147,7 @@
    */
   function diagnose(nodes, matrix) {
     var report = nearestNeighbors(nodes, matrix, 3);
-    console.group('SR Distance Matrix — nearest neighbors');
+    console.group('SR Distance Matrix, nearest neighbors');
     report.forEach(function (entry) {
       var neighbors = entry.nearest
         .map(function (n) { return n.label + ' (' + n.d.toFixed(3) + ')'; })

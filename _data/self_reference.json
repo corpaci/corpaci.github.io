@@ -50,7 +50,7 @@
       "productive": 1.0,
       "cluster": "productive",
       "thinkers": [],
-      "description": "A function defined in terms of itself. The canonical productive use of self-reference — self-reference that works.",
+      "description": "A function defined in terms of itself. The canonical productive use of self-reference (self-reference that works).",
       "pa_instance": null,
       "scoped_example": false
     },
@@ -65,7 +65,7 @@
       "productive": 1.0,
       "cluster": "productive",
       "thinkers": ["Curry", "Church"],
-      "description": "λf.(λx.f(x x))(λx.f(x x)). Computes its own fixed point — self-application made fully productive. No collapse, only generation.",
+      "description": "λf.(λx.f(x x))(λx.f(x x)). Computes its own fixed point. Self-application made fully productive. No collapse, only generation.",
       "pa_instance": null,
       "scoped_example": false
     },
@@ -80,7 +80,7 @@
       "productive": 1.0,
       "cluster": "productive",
       "thinkers": [],
-      "description": "A program that outputs its own source code. Self-reference through encoding — the program is its own data.",
+      "description": "A program that outputs its own source code. Self-reference through encoding. The program is its own data.",
       "pa_instance": null,
       "scoped_example": false
     },
@@ -125,7 +125,7 @@
       "productive": 0.75,
       "cluster": "hinge",
       "thinkers": ["Cantor"],
-      "description": "Constructs a real number differing from every element in any enumeration of reals. Proves uncountability — and is the engine inside Gödel, Turing, and Tarski. Productive method; limit-revealing conclusion.",
+      "description": "Constructs a real number differing from every element in any enumeration of reals. Proves uncountability and is the engine inside Gödel, Turing, and Tarski. Productive method; limit-revealing conclusion.",
       "pa_instance": null,
       "scoped_example": false
     },
@@ -140,7 +140,7 @@
       "productive": 0.7,
       "cluster": "hinge",
       "thinkers": ["Gödel", "Carnap"],
-      "description": "For any predicate F, there exists a sentence φ such that φ ↔ F(⌈φ⌉) is provable. The technical core of Gödel's proof — and of every incompleteness result that follows.",
+      "description": "For any predicate F, there exists a sentence φ such that φ ↔ F(⌈φ⌉) is provable. The technical core of Gödel's proof and of every incompleteness result that follows.",
       "pa_instance": "In PA: for any formula F(x), PA ⊢ φ ↔ F(⌈φ⌉). Applying F = ¬Provable gives the Gödel sentence directly.",
       "scoped_example": true
     },
@@ -185,7 +185,7 @@
       "productive": 0.3,
       "cluster": "collapse-classical",
       "thinkers": ["Tarski"],
-      "description": "Truth for a language L cannot be defined within L — only in a strictly richer metalanguage. The Liar paradox made into a theorem.",
+      "description": "Truth for a language L cannot be defined within L, only in a strictly richer metalanguage. The Liar paradox made into a theorem.",
       "pa_instance": "In PA: no formula True(x) in the language of PA satisfies PA ⊢ True(⌈φ⌉) ↔ φ for all sentences φ. Any truth predicate for PA requires a stronger system.",
       "scoped_example": true
     },
@@ -201,7 +201,7 @@
       "cluster": "collapse-classical",
       "thinkers": ["Gödel"],
       "description": "Any consistent system strong enough to express arithmetic contains true statements it cannot prove. The ceiling on what can be certified from inside a formal system.",
-      "pa_instance": "In PA: 'This statement is not provable in PA.' Neither PA ⊢ G nor PA ⊢ ¬G. G is true in the standard model — but PA cannot see that.",
+      "pa_instance": "In PA: 'This statement is not provable in PA.' Neither PA ⊢ G nor PA ⊢ ¬G. G is true in the standard model, but PA cannot see that.",
       "scoped_example": true
     },
     {
@@ -215,8 +215,8 @@
       "productive": 0.3,
       "cluster": "collapse-classical",
       "thinkers": ["Turing"],
-      "description": "No program can decide whether an arbitrary program halts. The computational instance of Gödel incompleteness — same diagonal structure, different substrate.",
-      "pa_instance": "PA can represent Turing machines. Undecidability of halting implies the existence of Π₁ sentences undecidable in PA — the two results are interderivable.",
+      "description": "No program can decide whether an arbitrary program halts. The computational instance of Gödel incompleteness with the same diagonal structure in a different substrate.",
+      "pa_instance": "PA can represent Turing machines. Undecidability of halting implies the existence of Π₁ sentences undecidable in PA. The two results are interderivable.",
       "scoped_example": true
     },
     {
@@ -230,7 +230,7 @@
       "productive": 0.3,
       "cluster": "collapse-classical",
       "thinkers": ["Rice"],
-      "description": "No non-trivial semantic property of programs is decidable. Every interesting question about what a program does — not just whether it halts — is undecidable.",
+      "description": "No non-trivial semantic property of programs is decidable. Every interesting question about what a program does, not just whether it halts, is undecidable.",
       "pa_instance": null,
       "scoped_example": false
     },
@@ -260,7 +260,7 @@
       "productive": 0.1,
       "cluster": "collapse-classical",
       "thinkers": ["Berry", "Russell", "Chaitin"],
-      "description": "'The smallest number not definable in fewer than twelve words' — defined in eleven words. Definability collapses under self-reference. The natural language precursor to Chaitin incompressibility.",
+      "description": "'The smallest number not definable in fewer than twelve words' is defined in eleven words. Definability collapses under self-reference. The natural language precursor to Chaitin incompressibility.",
       "pa_instance": null,
       "scoped_example": false
     },
@@ -275,7 +275,7 @@
       "productive": 0.0,
       "cluster": "outlier",
       "thinkers": ["Yablo"],
-      "description": "An infinite sequence where each sentence says all subsequent sentences are false. Liar-style collapse — without any sentence referring to itself. Self-referential pathology may not require a self-referential sentence.",
+      "description": "An infinite sequence where each sentence says all subsequent sentences are false. Liar-style collapse without any sentence referring to itself. Self-referential pathology may not require a self-referential sentence.",
       "pa_instance": null,
       "scoped_example": false
     },
@@ -290,7 +290,7 @@
       "productive": 0.1,
       "cluster": "collapse-classical",
       "thinkers": ["Russell", "Frege"],
-      "description": "The set of all sets not containing themselves — does it contain itself? Membership collapses under unrestricted self-reference. Forced the rewrite of the foundations of mathematics.",
+      "description": "Consider the set of all sets not containing themselves. Does it contain itself? Membership collapses under unrestricted self-reference. Forced the rewrite of the foundations of mathematics.",
       "pa_instance": null,
       "scoped_example": false
     },
@@ -305,7 +305,7 @@
       "productive": 0.1,
       "cluster": "collapse-classical",
       "thinkers": ["Curry"],
-      "description": "'If this sentence is true, then P' — for any P. Explosion without negation. Self-reference via implication alone is enough for complete collapse.",
+      "description": "'If this sentence is true, then P', for any P. Explosion without negation. Self-reference via implication alone is enough for complete collapse.",
       "pa_instance": null,
       "scoped_example": false
     },
@@ -320,7 +320,7 @@
       "productive": 0.05,
       "cluster": "collapse-classical",
       "thinkers": ["Grelling", "Nelson"],
-      "description": "Is 'heterological' (a word that doesn't describe itself) heterological? The semantic version of Russell's paradox — same structure, applied to predicates rather than sets.",
+      "description": "Is 'heterological' (a word that doesn't describe itself) heterological? The semantic version of Russell's paradox. The same structure applies to predicates rather than sets.",
       "pa_instance": null,
       "scoped_example": false
     },
@@ -350,7 +350,7 @@
       "productive": 0.1,
       "cluster": "alignment",
       "thinkers": [],
-      "description": "An LLM captures what a human would believe a spec means, not what it formally requires. Human salience gradient — not formal completeness — shapes the output.",
+      "description": "An LLM captures what a human would believe a spec means, not what it formally requires. Human salience gradient, not formal completeness, shapes the output.",
       "pa_instance": null,
       "scoped_example": false
     },
@@ -365,7 +365,7 @@
       "productive": 0.2,
       "cluster": "alignment",
       "thinkers": [],
-      "description": "The features you find in a model are a joint product of the model and the probe. The measuring apparatus shapes what it measures — the observer is not outside the system.",
+      "description": "The features you find in a model are a joint product of the model and the probe. The measuring apparatus shapes what it measures. The observer is not outside the system.",
       "pa_instance": null,
       "scoped_example": false
     },

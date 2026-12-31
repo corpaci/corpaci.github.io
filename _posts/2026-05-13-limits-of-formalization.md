@@ -140,7 +140,8 @@ Diagonal results are proved under explicit hypotheses; underdetermination is a f
 
 ---
 
-## 2 · The walls
+## 2. The walls
+{: id="2--the-walls"}
 
 What follows is a compression of my intuition. In formal settings that satisfy relevant coding and self-reference conditions, diagonal constructions can produce sentences a system cannot settle in the required way. Tarski's result supports the moving of a truth definition to a metalanguage. Rice's theorem establishes that non-trivial extensional properties of computed functions are undecidable. None of these statements covers that meaning is never legible.
 
@@ -151,7 +152,8 @@ The proved diagonal limits are structural within their hypotheses, not merely co
 
 ---
 
-## 3 · Five things "can't be formalized" can mean
+## 3. Five things "can't be formalized" can mean
+{: id="3--five-things-cant-be-formalized-can-mean"}
 
 “That can't be formalized” is one sentence doing at least five jobs. Arguments about AI and formal methods often blur them; this is a proposed separation:
 
@@ -177,7 +179,8 @@ Here is the post compressed to one move. A formalization can separate *does this
 
 ---
 
-## 4 · Case study: formalizing physics
+## 4. Case study: formalizing physics
+{: id="4--case-study-formalizing-physics"}
 
 The physlib project is formalizing physics in Lean, theorem by theorem. A prover can check mathematical consequences of encoded definitions and assumptions. The further claim that a model accurately describes a particular physical system requires empirical evidence outside that proof. This verification/validation distinction is the lesson I draw from the project.
 
@@ -195,7 +198,8 @@ If physical laws enter a proof as assumptions, the result is conditional: *given
 
 ---
 
-## 5 · The diagonals come back
+## 5. The diagonals come back
+{: id="5--the-diagonals-come-back"}
 
 **Some formalized physics problems inherit computability limits when they encode universal computation.**
 
@@ -265,7 +269,8 @@ More precisely, each result embeds a universal Turing machine in a mathematical 
 
 ---
 
-## 6 · Two reporters, and a third
+## 6. Two reporters, and a third
+{: id="6--two-reporters-and-a-third"}
 
 Now a toy alignment framing. Compare a **translator**, intended to report facts represented in a world-model, with a **simulator**, intended to predict what a human would believe. A training set could fail to distinguish them if they agree on every checked example. This is a constructed selection problem, not a claim that deployed systems divide exhaustively into these two types.
 
@@ -299,7 +304,8 @@ The concrete witness that such fragments exist is vacuity checking in SVA: a sco
 
 ---
 
-## 7 · What remains
+## 7. What remains
+{: id="7--what-remains"}
 
 Back to the opening question. A **deductive skeleton** can often be formalized and checked. Its **empirical correspondence** needs observations and interpretive choices outside that deduction. Some sufficiently expressive formal problems have proved undecidable instances. Questions about experience and value may require different evidence and methods; this essay does not establish that they are impossible to formalize in every useful sense.
 

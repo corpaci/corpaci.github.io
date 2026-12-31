@@ -17,7 +17,8 @@ The conjecture is that iterating $T$ from any starting point reaches 1. It has b
   <label>Primes traced <input type="range" id="cx-p" min="5" max="50" value="50" step="5"><output id="cx-p-out">50</output></label>
 </div>
 
-## 1 · One application of the rule
+## 1. One application of the rule
+{: id="1--one-application-of-the-rule"}
 
 Every integer on Ox, the value it maps to on Oy. The rule splits cleanly into two branches, which is the whole engine of the problem: odd numbers are thrown far up the line $3n+1$, even numbers fall to $n/2$. Nothing else happens, ever.
 
@@ -27,7 +28,8 @@ Every integer on Ox, the value it maps to on Oy. The rule splits cleanly into tw
   <figcaption>Odd inputs land on the upper ray, even inputs on the lower. Note that neither branch falls here: both rays rise, at slopes 3 and 1/2. The descent lives in the iteration, not in this graph. Multiplicatively the two moves are a tripling against a halving, which in the log scale of the next two figures is 1.585 up against exactly 1 down.</figcaption>
 </figure>
 
-## 2 · Fifty primes, followed to the end
+## 2. Fifty primes, followed to the end
+{: id="2--fifty-primes-followed-to-the-end"}
 
 Each path starts at a prime and applies the rule to its own output, over and over, until it reaches 1. Ox is the step index, Oy the value on a logarithmic scale, since the excursions are far too tall to plot linearly.
 
@@ -37,14 +39,15 @@ Each path starts at a prime and applies the rule to its own output, over and ove
   <figcaption>Darker paths start from larger primes. Hover any path to isolate it. Every one of them ends in the same place.</figcaption>
 </figure>
 
-## 3 · Is 4 → 2 → 1 a gravitational point?
+## 3. Is 4 → 2 → 1 a gravitational point?
+{: id="3--is-4--2--1-a-gravitational-point"}
 
 Here is the honest version of the analogy, and then the picture.
 
 Take **altitude** to be $\log_2 n$. Then an even step lowers altitude by exactly 1, and an odd step raises it by $\log_2(3 + 1/n)$, just under 1.585. Because $3n+1$ is always even, every rise is immediately followed by at least one fall. Averaged over a trajectory the altitude drifts **down**, which is the usual heuristic for why the conjecture ought to be true. The number below reports that drift, and then explains why you should not be impressed by it.
 
 <div class="cx-stat">
-  <div class="cx-stat-value" id="cx-drift">·</div>
+  <div class="cx-stat-value" id="cx-drift">…</div>
   <div class="cx-stat-label">mean change in altitude per step across the traced primes<br>negative, but read the caveat below before believing it means anything</div>
 </div>
 

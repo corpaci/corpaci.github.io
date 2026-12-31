@@ -709,7 +709,7 @@ sup[id^="fnref:"] a {
 
 /* Night mode. Theme selection is JS-driven: the inline head script sets
    data-theme from localStorage, defaulting to the prefers-color-scheme value.
-   With JS disabled the hardcoded data-theme="day" wins — there is no pure-CSS
+   With JS disabled the hardcoded data-theme="day" wins, there is no pure-CSS
    dark fallback, by design (content visibility classes need the attribute). */
 [data-theme="night"] {
   --text-primary: #e2dfd9;
@@ -728,8 +728,8 @@ sup[id^="fnref:"] a {
 /* Content visibility by mode.
    Strata (cumulative prose): plain text = all themes; .in-night = night + spectrum;
    .in-beyond = spectrum only. Cumulativity lives here in the CSS, so one class per
-   stratum is enough — never combine them.
-   Swaps (exclusive variants of the same artifact — identity headings, themed figures):
+   stratum is enough, never combine them.
+   Swaps (exclusive variants of the same artifact, identity headings, themed figures):
    .day-only / .night-only / .beyond-only each show in exactly one theme. */
 .night-only,
 .beyond-only,
@@ -760,7 +760,7 @@ sup[id^="fnref:"] a {
 
 .theme-toggle:hover { color: var(--text-primary); }
 
-/* Pages with hidden strata make the toggle breathe — the hint and the
+/* Pages with hidden strata make the toggle breathe, the hint and the
    affordance are the same pixel. Spectrum sees everything, so it rests. */
 @keyframes toggle-breathe {
   0%, 100% { opacity: 0.55; }
@@ -775,7 +775,7 @@ sup[id^="fnref:"] a {
   .theme-toggle-breathe { animation: none; }
 }
 
-/* Stratum glyphs — dim ◑ / ✺ markers on posts that carry deeper layers */
+/* Stratum glyphs, dim ◑ / ✺ markers on posts that carry deeper layers */
 .stratum-glyph {
   font-family: var(--font-sans);
   font-size: 0.72em;
@@ -1023,6 +1023,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .home-sections h2 a:hover { color: var(--accent); text-decoration: underline; }
 .home-sections h2 span { color: var(--accent); }
 .home-sections p { margin-bottom: 0.5rem; }
+.section-shortcuts a + a, .publication p a + a, .footer-content p:last-child a { margin-inline-start: 0.75em; }
 .section-shortcuts, .section-nav { font-family: var(--font-sans); font-size: 0.85rem; }
 .section-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-bottom: 2.5rem; }
 .writing-section { margin: 2.5rem 0; }
@@ -1067,7 +1068,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   color: var(--text-secondary);
 }
 
-/* "This website is one of two." — avocado heart link.
+/* "This website is one of two.", avocado heart link.
    Reference implementation. Keep the values marked [fixed] identical on both
    sites so the mark looks and moves the same everywhere; the ones marked
    [tune] may be adapted to the host site. */

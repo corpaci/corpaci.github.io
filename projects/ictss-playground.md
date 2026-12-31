@@ -3,7 +3,7 @@ layout: page
 title: "ICTSS Playground"
 subtitle: "Poke at a test matrix, watch the spectral complexity react."
 permalink: /projects/ictss-playground/
-epistemic_status: Published result · Interactive intuition
+epistemic_status: Published result, Interactive intuition
 epistemic_note: The linked paper reports the evaluated result. This playground illustrates the spectral metrics; it is not a reproduction of the study or a proof of the relationship.
 ---
 
@@ -128,7 +128,7 @@ Click cells to toggle bits. Try making a highly structured matrix vs. a random o
   <div class="pg-layout">
     <div class="pg-left">
       <div id="matrix-grid"></div>
-      <p class="pg-note">Click any cell to toggle · Stripe = maximally structured</p>
+      <p class="pg-note">Click any cell to toggle. Stripe = maximally structured</p>
     </div>
     <div class="pg-right">
       <div class="metric-row">

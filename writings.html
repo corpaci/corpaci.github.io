@@ -15,9 +15,9 @@ description: Published research and open thoughts by Luiza Corpaci.
   {% for publication in site.data.publications %}
   <article class="publication">
     <h3><a href="{{ publication.url | escape }}">{{ publication.title | escape }}</a></h3>
-    <p class="publication-meta">{{ publication.authors | escape }}<br>{{ publication.venue | escape }} · {{ publication.year }}{% if publication.pages and publication.pages != empty %} · pp. {{ publication.pages }}{% endif %}</p>
+    <p class="publication-meta">{{ publication.authors | escape }}<br>{{ publication.venue | escape }}, {{ publication.year }}{% if publication.pages and publication.pages != empty %}, pp. {{ publication.pages }}{% endif %}</p>
     {% if publication.award and publication.award != empty %}<p class="publication-award">{{ publication.award | escape }}</p>{% endif %}
-    <p><a href="{{ publication.url | escape }}">Read the paper</a>{% if publication.companion and publication.companion != empty %} · <a href="{{ publication.companion | relative_url }}">Interactive companion</a>{% endif %}</p>
+    <p><a href="{{ publication.url | escape }}">Read the paper</a>{% if publication.companion and publication.companion != empty %} <a href="{{ publication.companion | relative_url }}">Interactive companion</a>{% endif %}</p>
   </article>
   {% endfor %}
 </section>

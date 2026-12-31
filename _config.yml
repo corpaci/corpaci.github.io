@@ -42,6 +42,7 @@ defaults:
 
 # Keep the original design archive out of the published site.
 exclude:
+  - CLAUDE.md
   - avocado-heart-link.zip
   - Gemfile
   - Gemfile.lock

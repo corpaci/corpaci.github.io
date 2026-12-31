@@ -27,11 +27,11 @@
     'alignment':         '#e91e8c'
   };
   var CLUSTER_LABEL = {
-    'productive':        'productive — self-reference that works',
-    'hinge':             'hinge — the engine of the limits',
-    'collapse-classical': 'classical collapse — the walls',
-    'outlier':           'outlier — collapse without self-reference',
-    'alignment':         'alignment — the walls, wearing ML'
+    'productive':        'productive (self-reference that works)',
+    'hinge':             'hinge (the engine of the limits)',
+    'collapse-classical': 'classical collapse (the walls)',
+    'outlier':           'outlier (collapse without self-reference)',
+    'alignment':         'alignment (the walls, wearing ML)'
   };
   // Loose horizontal ordering echoing the CAN | CAN'T | ELSE map in /limits/:
   // productive left, hinge center-left, collapse center-right, alignment right.
@@ -82,7 +82,7 @@
     var base = d.derived
       ? 'affinity ' + (1 - d.distance).toFixed(2)
       : d.relation.replace(/-/g, ' ');
-    return sourceId(d) + ' → ' + targetId(d) + ' · ' + base;
+    return sourceId(d) + ' → ' + targetId(d) + ', ' + base;
   });
 
   function sourceId(l) { return typeof l.source === 'object' ? l.source.id : l.source; }
@@ -170,7 +170,7 @@
     }).map(function (l) {
       var other = sourceId(l) === d.id ? targetId(l) : sourceId(l);
       var otherLabel = nodes.find(function (n) { return n.id === other; }).label;
-      return '<li>' + l.relation.replace(/-/g, ' ') + ' · ' + otherLabel + '</li>';
+      return '<li>' + l.relation.replace(/-/g, ' ') + ', ' + otherLabel + '</li>';
     }).join('');
     var nearest = (nnById[d.id] || []).map(function (m) {
       return '<li>' + m.label + ' <span class="sr-dist">(' + m.d.toFixed(2) + ')</span></li>';
@@ -178,7 +178,7 @@
 
     panel.innerHTML =
       '<h3 style="margin-top:0">' + d.label + '</h3>' +
-      (d.thinkers && d.thinkers.length ? '<p class="sr-thinkers">' + d.thinkers.join(' · ') + '</p>' : '') +
+      (d.thinkers && d.thinkers.length ? '<p class="sr-thinkers">' + d.thinkers.join(', ') + '</p>' : '') +
       '<p>' + d.description + '</p>' +
       (d.pa_instance ? '<p class="sr-pa"><strong>In PA:</strong> ' + d.pa_instance + '</p>' : '') +
       '<p class="sr-meta">mechanism ' + chips(d.mechanism) +
